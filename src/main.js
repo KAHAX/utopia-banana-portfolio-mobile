@@ -74,6 +74,7 @@ import { setIslandWeather } from './island-material.js';
 import { createAchievements } from './achievements.js';
 import { createWeatherToggle } from './weather-toggle.js';
 import { createMobilePerf } from './mobile-perf.js';
+import { downscaleMobileTextures, applyMobileShelfLOD, applyMobileWorldLOD } from './mobile-lod.js';
 let rainStreet, islandReveal, letterKey, streetProps, achievements, weatherToggle, mobilePerf;
 import { localVertices, envelopeDock, productTransit } from './transit.js';
 
@@ -883,6 +884,11 @@ async function boot() {
 
   /* the 25 products, grouped out of the refined model into 25 queues */
   S.products = buildProducts(world, workAt);
+  if (QUALITY.mobile) {
+    applyMobileShelfLOD(S.products, 0);
+    applyMobileWorldLOD(world);
+    downscaleMobileTextures(world, { maxAlbedo: 1024, maxAux: 512 });
+  }
 
   setBar(0.88);
   env = buildEnvironment(scene, layout, renderer, world);
@@ -960,12 +966,14 @@ async function boot() {
       onActivity: () => guigui?.playerActivity(),
       onChange: (cfg) => {
         setRenderScale(cfg.scale);
-        if (filmGradePass) filmGradePass.uniforms.uPixelSize.value = cfg.pixelSize;
+        if (filmGradePass) filmGradePass.uniforms.uPixelSize.value = 0;
         if (smaaPass) smaaPass.enabled = false;
         if (bloomPass) bloomPass.enabled = !fxOff('nobloom') && cfg.bloom;
         if (daylightRays) daylightRays.enabled = cfg.godRays;
+        renderer.shadowMap.enabled = cfg.shadows;
+        if (cfg.shadows) shadowsDirty = true;
         rainStreet?.setReflectionsEnabled?.(cfg.reflections);
-        $('#stage')?.classList.toggle('is-pixelated', cfg.pixelSize > 0.5);
+        $('#stage')?.classList.remove('is-pixelated');
       },
     });
   }
@@ -989,6 +997,7 @@ async function boot() {
     observer:(distance=.82)=>({position:world.worldToLocal(camera.position.clone()),close:world.worldToLocal(camera.position.clone().addScaledVector(camera.getWorldDirection(new THREE.Vector3()),distance))}),voice:kind=>sounds.play(kind,.65),
     ready:()=>!document.body.classList.contains('island-intro')&&(!$('#boot')||$('#boot').classList.contains('gone')),
   });
+  if (QUALITY.mobile) downscaleMobileTextures(guigui.root, { maxAlbedo: 512, maxAux: 512 });
 
   islandReveal=createIslandReveal(scene,world);
 
@@ -2241,6 +2250,7 @@ function dispense(work, r, c, probe) {
       recycle(slot, front);
       /* a rehearsal, not a purchase: the case is put back the way it was */
       resetQueue(slot);
+      if (QUALITY.mobile) applyMobileShelfLOD(S.products, 0);
       startDelivery(work, slot, hero, token, probe);
     }, tag);
     return;
@@ -3636,6 +3646,7 @@ function restartScene() {
   if(slideEl){slideEl.style.transform='';slideEl.style.opacity='';}
   S.slides.index=0;
   for(const slot of S.products.slots.values())resetQueue(slot);
+  if (QUALITY.mobile) applyMobileShelfLOD(S.products, 0);
   S.busy=false;S.paid=false;S.selected=null;S.follow=null;S.heroClear=true;
   S.envState='gone';S.envMix=0;S.envScale=1;
   S.envYaw=S.envVel=S.envPitch=S.envPitchVel=0;

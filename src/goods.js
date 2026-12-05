@@ -200,7 +200,10 @@ export function createHero(work, code, slot) {
   g.add(inner);
 
   inner.traverse((o) => {
-    if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+    if (o.isMesh) {
+      if (o.userData.mobileCulled) o.visible = true;
+      o.castShadow = true; o.receiveShadow = true;
+    }
   });
 
   g.updateMatrixWorld(true);
