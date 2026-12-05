@@ -41,7 +41,7 @@ export function createWeather(scene, world, rain, snowLife) {
     }
     const box=new THREE.Box3().setFromObject(source),span=box.getSize(new THREE.Vector3());
     const cap=/PoleShaft|lamp shade/.test(source.name),ground=/asphalt|sidewalk/.test(source.name);
-    const step=ground?.030:source.name==='PoleShaft'?.004:cap?.008:.015;
+    const step=ground?(QUALITY.mobile?.072:.030):source.name==='PoleShaft'?.004:cap?.008:(QUALITY.mobile?.028:.015);
     const nx=Math.max(3,Math.ceil(span.x/step)),nz=Math.max(3,Math.ceil(span.z/step));
     const vertices=[],index=[],valid=[];
     for(let z=0;z<=nz;z++)for(let x=0;x<=nx;x++){

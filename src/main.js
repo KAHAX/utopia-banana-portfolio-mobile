@@ -856,19 +856,25 @@ async function boot() {
   filmGradePass.uniforms.uResolution.value.set(window.innerWidth, window.innerHeight);
   composer.addPass(filmGradePass);
   /* the small canvas the product stands in, in front of the deck of the slides.
-     It is set up here, after the camera exists: it is drawn with the same
-     camera, cut down to the corner of the deck. */
-  setupHeroLayer();
+     On mobile, create it lazily on first product view to save an entire WebGL context + PMREM bake at boot. */
+  if (!QUALITY.mobile) setupHeroLayer();
 
+  const setBootNote = (msg) => { const n = $('#boot-note'); if (n) n.textContent = msg; };
   setBar(0.18);
+  setBootNote('正在加载街角资源…');
   const [loadedWorld, propsAsset, snowAsset, guiguiAssets] = await startupReady();
   performance.mark('utopia-assets-ready');
+  setBar(0.62);
+  setBootNote('正在点亮灯光与天气…');
+  await new Promise(resolve => requestAnimationFrame(resolve));
   world = loadedWorld; scene.add(world);
   streetProps=await loadStreetProps(world,propsAsset);
   rainStreet=buildRainStreet(scene,world);
   weather=createWeather(scene,world,rainStreet,await createSnowLife(world,snowAsset));
 
-  setBar(0.74);
+  setBar(0.76);
+  setBootNote('正在唤醒小机器人…');
+  await new Promise(resolve => requestAnimationFrame(resolve));
   collectNodes();
   setupAnimals();
   setupTicker();
@@ -996,52 +1002,67 @@ async function boot() {
   // No scene light or post effect is disabled; only first-use compilation moves.
   S.heroRig = makeHeroRig();
   clearHeroRig();
-  sharedHeroRig.halo.visible = true; // compile the first-use glow too
-  const warmProducts = new THREE.Scene();
-  await runBatches([...S.products.slots], ([code, slot]) => {
-    const hero = createHero(slot.work, code, slot);
-    const scale = clamp(Math.max(...manifest.stocks[code][0].size) / .40, .12, 1);
-    slot.transit = productTransit(localVertices(hero), scale);
-    warmProducts.add(hero);
-  }, nextFrame, 5);
+  setBar(0.90);
+  setBootNote('即将进入街角…');
+  await new Promise(resolve => requestAnimationFrame(resolve));
   performance.mark('utopia-warmup-start');
-  await Promise.all([
-    renderer.compileAsync(scene, camera),
-    heroLayer.renderer.compileAsync(warmProducts, camera, heroLayer.scene),
-  ]);
-  // Textures belong to a WebGL context; upload product maps to the overlay too.
-  const uploaded = new Set();
-  warmProducts.traverse(o => {
-    for (const material of (Array.isArray(o.material) ? o.material : [o.material])) {
-      if (!material) continue;
-      for (const value of Object.values(material)) {
-        if (value?.isTexture && !uploaded.has(value)) {
-          uploaded.add(value);
-        }
-      }
-    }
-  });
-  await runBatches([...uploaded], texture => heroLayer.renderer.initTexture(texture), nextFrame, 4);
-  // compileAsync cannot prepare shadow/depth and render-target-specific
-  // variants by itself. Exercise those real paths behind the loading cover.
-  for (const product of warmProducts.children) product.position.set(-.28, 1.22, 1.0);
-  scene.add(warmProducts);
-  for (const view of [VIEWS.home, VIEWS.showcase, VIEWS.mailbox]) {
-    camPosition({ ...view, r: radiusFor(view), tgt: new THREE.Vector3(...view.tgt) }, camera.position);
-    camera.lookAt(new THREE.Vector3(...view.tgt));
+
+  if (QUALITY.mobile) {
+    // Fast mobile boot: skip cloning/compiling all 25 hero products across 2 WebGL contexts
+    // (each product & heroLayer warms lazily on demand), cutting mobile startup time & VRAM drastically.
+    camPosition({ ...VIEWS.home, r: radiusFor(VIEWS.home), tgt: new THREE.Vector3(...VIEWS.home.tgt) }, camera.position);
+    camera.lookAt(new THREE.Vector3(...VIEWS.home.tgt));
     camera.updateMatrixWorld(true);
     renderer.shadowMap.needsUpdate = true;
     composer.render();
     await new Promise(resolve => requestAnimationFrame(resolve));
+  } else {
+    sharedHeroRig.halo.visible = true; // compile the first-use glow too
+    const warmProducts = new THREE.Scene();
+    await runBatches([...S.products.slots], ([code, slot]) => {
+      const hero = createHero(slot.work, code, slot);
+      const scale = clamp(Math.max(...manifest.stocks[code][0].size) / .40, .12, 1);
+      slot.transit = productTransit(localVertices(hero), scale);
+      warmProducts.add(hero);
+    }, nextFrame, 5);
+    await Promise.all([
+      renderer.compileAsync(scene, camera),
+      heroLayer.renderer.compileAsync(warmProducts, camera, heroLayer.scene),
+    ]);
+    // Textures belong to a WebGL context; upload product maps to the overlay too.
+    const uploaded = new Set();
+    warmProducts.traverse(o => {
+      for (const material of (Array.isArray(o.material) ? o.material : [o.material])) {
+        if (!material) continue;
+        for (const value of Object.values(material)) {
+          if (value?.isTexture && !uploaded.has(value)) {
+            uploaded.add(value);
+          }
+        }
+      }
+    });
+    await runBatches([...uploaded], texture => heroLayer.renderer.initTexture(texture), nextFrame, 4);
+    // compileAsync cannot prepare shadow/depth and render-target-specific
+    // variants by itself. Exercise those real paths behind the loading cover.
+    for (const product of warmProducts.children) product.position.set(-.28, 1.22, 1.0);
+    scene.add(warmProducts);
+    for (const view of [VIEWS.home, VIEWS.showcase, VIEWS.mailbox]) {
+      camPosition({ ...view, r: radiusFor(view), tgt: new THREE.Vector3(...view.tgt) }, camera.position);
+      camera.lookAt(new THREE.Vector3(...view.tgt));
+      camera.updateMatrixWorld(true);
+      renderer.shadowMap.needsUpdate = true;
+      composer.render();
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
+    heroLayer.scene.add(warmProducts);
+    camPosition({ ...VIEWS.showcase, r: radiusFor(VIEWS.showcase), tgt: new THREE.Vector3(...VIEWS.showcase.tgt) }, camera.position);
+    camera.lookAt(new THREE.Vector3(...VIEWS.showcase.tgt));
+    camera.updateMatrixWorld(true);
+    heroLayer.renderer.render(heroLayer.scene, camera);
+    warmProducts.removeFromParent();
+    warmProducts.clear(); // clones share geometry/materials with the shelves
+    sharedHeroRig.halo.visible = false;
   }
-  heroLayer.scene.add(warmProducts);
-  camPosition({ ...VIEWS.showcase, r: radiusFor(VIEWS.showcase), tgt: new THREE.Vector3(...VIEWS.showcase.tgt) }, camera.position);
-  camera.lookAt(new THREE.Vector3(...VIEWS.showcase.tgt));
-  camera.updateMatrixWorld(true);
-  heroLayer.renderer.render(heroLayer.scene, camera);
-  warmProducts.removeFromParent();
-  warmProducts.clear(); // clones share geometry/materials with the shelves
-  sharedHeroRig.halo.visible = false;
   hideCoin();
   performance.mark('utopia-ready');
   if (new URLSearchParams(location.search).has('loadstats')) {
@@ -1306,8 +1327,9 @@ function setupAnimals() {
 let heroLayer = null;
 
 function setupHeroLayer() {
+  if (heroLayer) return heroLayer;
   const r = new THREE.WebGLRenderer({
-    alpha: true, antialias: true, powerPreference: 'low-power',
+    alpha: true, antialias: !QUALITY.mobile, powerPreference: 'low-power',
   });
   r.setPixelRatio(Math.min(curDpr, 1.5));
   r.shadowMap.enabled = false;
@@ -1333,6 +1355,13 @@ function setupHeroLayer() {
   /* The same soft world fill the street has.  A texture belongs to the
      context that made it, so this one is baked again for this renderer. */
   buildEnvMap(r, layer.scene, false);
+  if (sharedHeroRig && !layer.rig) {
+    const k2 = sharedHeroRig.key.clone();
+    const r2 = sharedHeroRig.rim.clone();
+    layer.scene.add(k2, r2);
+    layer.rig = { key: k2, rim: r2 };
+  }
+  return layer;
 }
 
 /** the product stands on the little canvas, in front of the deck */
@@ -1348,7 +1377,9 @@ function renderHeroLayer() {
 
 /** the product moves between the street and the canvas in front of the deck */
 function placeHero(onLayer) {
-  if (!S.hero || !heroLayer) return;
+  if (!S.hero) return;
+  if (onLayer && !heroLayer) setupHeroLayer();
+  if (!heroLayer) return;
   const want = onLayer ? heroLayer.scene : scene;
   if (S.hero.parent === want) return;
   want.attach(S.hero);
