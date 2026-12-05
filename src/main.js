@@ -962,10 +962,10 @@ async function boot() {
         setRenderScale(cfg.scale);
         if (filmGradePass) filmGradePass.uniforms.uPixelSize.value = cfg.pixelSize;
         if (smaaPass) smaaPass.enabled = false;
+        if (bloomPass) bloomPass.enabled = !fxOff('nobloom') && cfg.bloom;
+        if (daylightRays) daylightRays.enabled = cfg.godRays;
+        rainStreet?.setReflectionsEnabled?.(cfg.reflections);
         $('#stage')?.classList.toggle('is-pixelated', cfg.pixelSize > 0.5);
-        if (rainStreet?.targets?.[0]) {
-          rainStreet.targets[0].material.uniforms.uReflectionMix && (rainStreet.targets[0].material.uniforms.uReflectionMix.value = cfg.reflections ? 1 : 0);
-        }
       },
     });
   }
@@ -3889,7 +3889,7 @@ function frame() {
   const wantCalm = close || STILL ? 1 : 0;
   S.calmMix = THREE.MathUtils.damp(S.calmMix ?? wantCalm, wantCalm, 5.5, dt);
   idle.setCalm(S.calmMix);
-  if (idle.tick(elapsed)) {
+  if (idle.tick(elapsed) && !QUALITY.mobile) {
     shadowClock += dtReal;
     if (shadowClock > QUALITY.shadowInterval) { shadowsDirty = true; shadowClock = 0; }
   }

@@ -2,9 +2,9 @@
 // Keeps phones silky smooth while preserving atmosphere, lighting, and interactions.
 
 const LEVELS = [
-  { id: 0, label: 'HD',  cn: '高清',   scale: 0.84, pixelSize: 0,   bloomScale: 1.0,  reflections: true },
-  { id: 1, label: 'PX',  cn: '微像素', scale: 0.58, pixelSize: 2.8, bloomScale: 0.85, reflections: true },
-  { id: 2, label: 'PX+', cn: '复古像素', scale: 0.44, pixelSize: 4.6, bloomScale: 0.72, reflections: false },
+  { id: 0, label: 'HD',  cn: '高清',     scale: 0.78, pixelSize: 0,   bloom: true,  godRays: true,  reflections: true },
+  { id: 1, label: 'PX',  cn: '微像素',   scale: 0.52, pixelSize: 3.0, bloom: false, godRays: true,  reflections: false },
+  { id: 2, label: 'PX+', cn: '复古像素', scale: 0.36, pixelSize: 5.0, bloom: false, godRays: false, reflections: false },
 ];
 
 const MODES = [
@@ -126,17 +126,17 @@ export function createMobilePerf({ gl, onChange, onActivity = () => {} }) {
       elapsed += dt;
       cooldown = Math.max(0, cooldown - dt);
       spikeWindow += dt;
-      if (ms > 60) spikes++;
-      if (spikeWindow > 2.5) { spikeWindow = 0; spikes = 0; }
+      if (ms > 55) spikes++;
+      if (spikeWindow > 2.2) { spikeWindow = 0; spikes = 0; }
 
-      slowSec = avgMs > 38 ? slowSec + dt : Math.max(0, slowSec - dt * 0.5);
+      slowSec = avgMs > 36 ? slowSec + dt : Math.max(0, slowSec - dt * 0.5);
       fastSec = avgMs < 23 ? fastSec + dt : 0;
 
-      if (elapsed < 3.5 || cooldown > 0 || busy) return;
+      if (elapsed < 2.0 || cooldown > 0 || busy) return;
 
-      if ((slowSec > 1.8 || spikes >= 4) && autoLevel < LEVELS.length - 1) {
+      if ((slowSec > 1.2 || spikes >= 3) && autoLevel < LEVELS.length - 1) {
         autoLevel++;
-        slowSec = 0; fastSec = 0; spikes = 0; cooldown = 4.5;
+        slowSec = 0; fastSec = 0; spikes = 0; cooldown = 4.0;
         applyLevel(autoLevel, true);
       } else if (fastSec > 10 && autoLevel > (hw.tier === 0 ? 1 : 0)) {
         autoLevel--;
