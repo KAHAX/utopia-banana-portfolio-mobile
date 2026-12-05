@@ -1,0 +1,4171 @@
+{
+ "roles": {
+  "screen": {
+   "names": [
+    "V3 LCD"
+   ],
+   "pos": [
+    0.18299999833106995,
+    1.4850000143051147,
+    0.5760000050067902
+   ],
+   "size": [
+    0.116,
+    0.19,
+    0.003
+   ],
+   "min": [
+    0.125,
+    1.3899999856948853,
+    0.5774999856948853
+   ],
+   "max": [
+    0.2409999966621399,
+    1.5800000429153442,
+    0.5745000243186951
+   ]
+  },
+  "screen_caption": {
+   "names": [
+    "V3 select caption"
+   ],
+   "pos": [
+    0.18308963626623154,
+    1.3542268872261047,
+    0.5735756158828735
+   ],
+   "size": [
+    0.03894,
+    0.00852,
+    0.002
+   ],
+   "min": [
+    0.16362184286117554,
+    1.3499691486358643,
+    0.5745756030082703
+   ],
+   "max": [
+    0.20255742967128754,
+    1.3584846258163452,
+    0.5725756287574768
+   ]
+  },
+  "glass": {
+   "names": [
+    "GlassPane"
+   ],
+   "pos": [
+    -0.33831098675727844,
+    1.5349999070167542,
+    0.5416719913482666
+   ],
+   "size": [
+    0.79303,
+    0.87631,
+    0.0
+   ],
+   "min": [
+    -0.7348257899284363,
+    1.0968459844589233,
+    0.5416719913482666
+   ],
+   "max": [
+    0.058203816413879395,
+    1.973153829574585,
+    0.5416719913482666
+   ]
+  },
+  "coin": {
+   "names": [
+    "V3 coin metal face",
+    "V3 coin recess",
+    "V3 coin slit"
+   ],
+   "pos": [
+    0.11999999731779099,
+    0.9050000011920929,
+    0.5692499876022339
+   ],
+   "size": [
+    0.115,
+    0.115,
+    0.0295
+   ],
+   "min": [
+    0.0625,
+    0.8475000262260437,
+    0.5839999914169312
+   ],
+   "max": [
+    0.17749999463558197,
+    0.9624999761581421,
+    0.5544999837875366
+   ]
+  },
+  "flap": {
+   "names": [
+    "V3 hinged retrieval door"
+   ],
+   "pos": [
+    -0.3100000023841858,
+    0.6229999959468842,
+    0.5739999711513519
+   ],
+   "size": [
+    0.745,
+    0.122,
+    0.012
+   ],
+   "min": [
+    -0.6825000047683716,
+    0.5619999766349792,
+    0.5799999833106995
+   ],
+   "max": [
+    0.0625,
+    0.6840000152587891,
+    0.5679999589920044
+   ]
+  },
+  "price": {
+   "names": [
+    "PriceStrip_1",
+    "PriceStrip_2",
+    "PriceStrip_3",
+    "PriceStrip_4",
+    "PriceStrip_5"
+   ],
+   "pos": [
+    -0.33831098675727844,
+    1.484794795513153,
+    0.5067879557609558
+   ],
+   "size": [
+    0.7167,
+    0.70059,
+    0.0
+   ],
+   "min": [
+    -0.6966585516929626,
+    1.1344999074935913,
+    0.5067879557609558
+   ],
+   "max": [
+    0.02003657817840576,
+    1.8350896835327148,
+    0.5067879557609558
+   ]
+  },
+  "machine": {
+   "names": [
+    "MachineBody"
+   ],
+   "pos": [
+    -0.2800000458955765,
+    1.1849999129772186,
+    0.15999998152256012
+   ],
+   "size": [
+    1.16622,
+    1.83,
+    0.77976
+   ],
+   "min": [
+    -0.8631100654602051,
+    0.2699999213218689,
+    0.5498799681663513
+   ],
+   "max": [
+    0.3031099736690521,
+    2.0999999046325684,
+    -0.22988000512123108
+   ]
+  },
+  "machine_top": {
+   "names": [
+    "V2 flat red cabinet roof"
+   ],
+   "pos": [
+    -0.2800000011920929,
+    2.1109999418258667,
+    0.1600000187754631
+   ],
+   "size": [
+    1.16622,
+    0.022,
+    0.77995
+   ],
+   "min": [
+    -0.8631100058555603,
+    2.0999999046325684,
+    0.5499750375747681
+   ],
+   "max": [
+    0.3031100034713745,
+    2.121999979019165,
+    -0.22997500002384186
+   ]
+  },
+  "mailbox": {
+   "names": [
+    "MailboxShell",
+    "MailboxRoof"
+   ],
+   "pos": [
+    1.0099999904632568,
+    1.0168998837471008,
+    0.1900000050663948
+   ],
+   "size": [
+    0.3588,
+    0.6474,
+    0.2964
+   ],
+   "min": [
+    0.8306000232696533,
+    0.693199872970581,
+    0.33820000290870667
+   ],
+   "max": [
+    1.1893999576568604,
+    1.3405998945236206,
+    0.04180000722408295
+   ]
+  },
+  "mail_door": {
+   "names": [
+    "S3 post lower access door",
+    "S3 post small door hinge",
+    "S3 post small door hinge.001"
+   ],
+   "pos": [
+    1.015999972820282,
+    0.8950000107288361,
+    0.3490000069141388
+   ],
+   "size": [
+    0.308,
+    0.335,
+    0.014
+   ],
+   "min": [
+    0.8619999885559082,
+    0.7275000214576721,
+    0.35600000619888306
+   ],
+   "max": [
+    1.1699999570846558,
+    1.0625,
+    0.34200000762939453
+   ]
+  },
+  "mail_slot": {
+   "names": [
+    "S3 post slot dark depth",
+    "S3 post slot lower ramp",
+    "S3 post slot thick edge",
+    "S3 post slot thick edge.001"
+   ],
+   "pos": [
+    1.0100000202655792,
+    1.115250051021576,
+    0.2810000032186508
+   ],
+   "size": [
+    0.272,
+    0.0705,
+    0.135
+   ],
+   "min": [
+    0.8740000128746033,
+    1.0800000429153442,
+    0.34850001335144043
+   ],
+   "max": [
+    1.1460000276565552,
+    1.1505000591278076,
+    0.2134999930858612
+   ]
+  },
+  "envelope": {
+   "names": [
+    "R23 来自乌托邦的香蕉 envelope front",
+    "R23 envelope reverse",
+    "R23 folded envelope seam"
+   ],
+   "pos": [
+    1.0099999606609344,
+    1.080382764339447,
+    0.36013273894786835
+   ],
+   "size": [
+    0.22435,
+    0.10477,
+    0.15527
+   ],
+   "min": [
+    0.8978269696235657,
+    1.027999997138977,
+    0.4377654790878296
+   ],
+   "max": [
+    1.1221729516983032,
+    1.132765531539917,
+    0.2824999988079071
+   ]
+  },
+  "mail_banner": {
+   "names": [
+    "R23 scrolling 乌托邦的香蕉作品集",
+    "R23 scrolling 乌托邦的香蕉作品集.001"
+   ],
+   "pos": [
+    0.37512655556201935,
+    1.0156006813049316,
+    0.5820000171661377
+   ],
+   "size": [
+    0.6884,
+    0.0281,
+    1e-05
+   ],
+   "min": [
+    0.030926555395126343,
+    1.0015513896942139,
+    0.5820029973983765
+   ],
+   "max": [
+    0.7193265557289124,
+    1.0296499729156494,
+    0.5819970369338989
+   ]
+  },
+  "pole": {
+   "names": [
+    "PoleShaft",
+    "PoleFoot"
+   ],
+   "pos": [
+    -1.2999999523162842,
+    1.9443050548434258,
+    -0.6200000047683716
+   ],
+   "size": [
+    0.21,
+    3.54939,
+    0.21
+   ],
+   "min": [
+    -1.4049999713897705,
+    0.16961000859737396,
+    -0.5149999856948853
+   ],
+   "max": [
+    -1.1949999332427979,
+    3.7190001010894775,
+    -0.7250000238418579
+   ]
+  },
+  "bulb": {
+   "names": [
+    "Streetlamp warm bulb"
+   ],
+   "pos": [
+    -0.75,
+    3.198000192642212,
+    -0.6200000047683716
+   ],
+   "size": [
+    0.15,
+    0.13,
+    0.15
+   ],
+   "min": [
+    -0.824999988079071,
+    3.133000135421753,
+    -0.5450000166893005
+   ],
+   "max": [
+    -0.675000011920929,
+    3.263000249862671,
+    -0.6949999928474426
+   ]
+  },
+  "shade": {
+   "names": [
+    "V2 tapered industrial lamp shade"
+   ],
+   "pos": [
+    -0.75,
+    3.3748048543930054,
+    -0.6200000047683716
+   ],
+   "size": [
+    0.44749,
+    0.29961,
+    0.44749
+   ],
+   "min": [
+    -0.9737469553947449,
+    3.2250001430511475,
+    -0.3962530493736267
+   ],
+   "max": [
+    -0.5262530446052551,
+    3.5246095657348633,
+    -0.8437469601631165
+   ]
+  },
+  "shelf": {
+   "names": [
+    "Shelf_1",
+    "Shelf_2",
+    "Shelf_3",
+    "Shelf_4",
+    "Shelf_5"
+   ],
+   "pos": [
+    -0.33831098675727844,
+    1.4551281332969666,
+    0.26260000467300415
+   ],
+   "size": [
+    0.7379,
+    0.68005,
+    0.34884
+   ],
+   "min": [
+    -0.7072605490684509,
+    1.1151024103164673,
+    0.4370200037956238
+   ],
+   "max": [
+    0.030638575553894043,
+    1.7951538562774658,
+    0.08818000555038452
+   ]
+  },
+  "shelf_light": {
+   "names": [
+    "ShelfLightTop",
+    "ShelfLightStrip_L",
+    "ShelfLightStrip_R"
+   ],
+   "pos": [
+    -0.3383110072463751,
+    1.5562819838523865,
+    0.23694999516010284
+   ],
+   "size": [
+    0.74638,
+    0.85269,
+    0.40014
+   ],
+   "min": [
+    -0.71150141954422,
+    1.1299357414245605,
+    0.4370200037956238
+   ],
+   "max": [
+    0.0348794050514698,
+    1.9826282262802124,
+    0.03687998652458191
+   ]
+  }
+ },
+ "slots": {
+  "A1": {
+   "row": 0,
+   "col": 0,
+   "pos": [
+    -0.6325247287750244,
+    1.868077039718628,
+    0.43194594979286194
+   ],
+   "size": [
+    0.08895,
+    0.139,
+    0.08895
+   ],
+   "parts": [
+    "A1 R23 fine page edge",
+    "A1 R23 fine page edge.001",
+    "A1 R23 fine page edge.002",
+    "A1 R23 fine page edge.003",
+    "A1 R23 fine page edge.004",
+    "A1 R23 fine page edge.005",
+    "A1 R23 fine page edge.006",
+    "A1 R23 fine page edge.007",
+    "A1 R23 fine page edge.008",
+    "A1 R23 fine page edge.009",
+    "A1 R23 fine page edge.010",
+    "A1 R23 fine page edge.011",
+    "A1 R23 fine page edge.012",
+    "A1 R23 fine page edge.013",
+    "A1 R23 fine page edge.014",
+    "A1 R23 fine page edge.015",
+    "A1 R23 fine page edge.016",
+    "A1 R23 fine page edge.017",
+    "A1 R23 fine page edge.018",
+    "A1 R23 fine page edge.019",
+    "A1 R23 fine page edge.020",
+    "A1 R23 fine page edge.021",
+    "A1 R23 fine page edge.022",
+    "A1 R23 fine page edge.023",
+    "A1 R23 fine page edge.024",
+    "A1 R23 fine page edge.025",
+    "A1 R23 fine page edge.026",
+    "A1 R23 fine page edge.027",
+    "A1 R23 fine page edge.028",
+    "A1 R23 fine page edge.029",
+    "A1 R23 fine page edge.030",
+    "A1 R23 fine page edge.031",
+    "A1 R23 fine page edge.032",
+    "A1 R23 fine page edge.033",
+    "A1 R23 fine page edge.034",
+    "A1 S3 board cover",
+    "A1 S3 board cover.001",
+    "A1 S3 cloth spine",
+    "A1 S3 cover artwork",
+    "A1 S3 paper block",
+    "A1 S3 spine foil rule",
+    "A1 S3 spine foil rule.001",
+    "A1 S3 spine number",
+    "A1 S3 spine title",
+    "A1 V44 leaf 0",
+    "A1 V44 leaf 1",
+    "A1 V44 leaf 2",
+    "A1 V44 leaf 3",
+    "A1 V44 leaf 4",
+    "A1 V44 leaf 5",
+    "A1 V44 leaf 6"
+   ],
+   "texts": [
+    "A1",
+    "CITY GRID"
+   ],
+   "labels": {
+    "A1 S3 spine number": "A1",
+    "A1 S3 spine title": "CITY GRID"
+   }
+  },
+  "A2": {
+   "row": 0,
+   "col": 1,
+   "pos": [
+    -0.4849449247121811,
+    1.8720768094062805,
+    0.43194591999053955
+   ],
+   "size": [
+    0.09319,
+    0.147,
+    0.09319
+   ],
+   "parts": [
+    "A2 R23 fine page edge",
+    "A2 R23 fine page edge.001",
+    "A2 R23 fine page edge.002",
+    "A2 R23 fine page edge.003",
+    "A2 R23 fine page edge.004",
+    "A2 R23 fine page edge.005",
+    "A2 R23 fine page edge.006",
+    "A2 R23 fine page edge.007",
+    "A2 R23 fine page edge.008",
+    "A2 R23 fine page edge.009",
+    "A2 R23 fine page edge.010",
+    "A2 R23 fine page edge.011",
+    "A2 R23 fine page edge.012",
+    "A2 R23 fine page edge.013",
+    "A2 R23 fine page edge.014",
+    "A2 R23 fine page edge.015",
+    "A2 R23 fine page edge.016",
+    "A2 R23 fine page edge.017",
+    "A2 R23 fine page edge.018",
+    "A2 R23 fine page edge.019",
+    "A2 R23 fine page edge.020",
+    "A2 R23 fine page edge.021",
+    "A2 R23 fine page edge.022",
+    "A2 R23 fine page edge.023",
+    "A2 R23 fine page edge.024",
+    "A2 R23 fine page edge.025",
+    "A2 R23 fine page edge.026",
+    "A2 R23 fine page edge.027",
+    "A2 R23 fine page edge.028",
+    "A2 R23 fine page edge.029",
+    "A2 R23 fine page edge.030",
+    "A2 R23 fine page edge.031",
+    "A2 R23 fine page edge.032",
+    "A2 R23 fine page edge.033",
+    "A2 R23 fine page edge.034",
+    "A2 S3 board cover",
+    "A2 S3 board cover.001",
+    "A2 S3 cloth spine",
+    "A2 S3 cover artwork",
+    "A2 S3 paper block",
+    "A2 S3 spine foil rule",
+    "A2 S3 spine foil rule.001",
+    "A2 S3 spine number",
+    "A2 S3 spine title",
+    "A2 V44 leaf 0",
+    "A2 V44 leaf 1",
+    "A2 V44 leaf 2",
+    "A2 V44 leaf 3",
+    "A2 V44 leaf 4",
+    "A2 V44 leaf 5",
+    "A2 V44 leaf 6"
+   ],
+   "texts": [
+    "A2",
+    "MOON ATLAS"
+   ],
+   "labels": {
+    "A2 S3 spine number": "A2",
+    "A2 S3 spine title": "MOON ATLAS"
+   }
+  },
+  "A3": {
+   "row": 0,
+   "col": 2,
+   "pos": [
+    -0.33736512064933777,
+    1.8640767931938171,
+    0.43194594979286194
+   ],
+   "size": [
+    0.08682,
+    0.131,
+    0.08682
+   ],
+   "parts": [
+    "A3 R23 fine page edge",
+    "A3 R23 fine page edge.001",
+    "A3 R23 fine page edge.002",
+    "A3 R23 fine page edge.003",
+    "A3 R23 fine page edge.004",
+    "A3 R23 fine page edge.005",
+    "A3 R23 fine page edge.006",
+    "A3 R23 fine page edge.007",
+    "A3 R23 fine page edge.008",
+    "A3 R23 fine page edge.009",
+    "A3 R23 fine page edge.010",
+    "A3 R23 fine page edge.011",
+    "A3 R23 fine page edge.012",
+    "A3 R23 fine page edge.013",
+    "A3 R23 fine page edge.014",
+    "A3 R23 fine page edge.015",
+    "A3 R23 fine page edge.016",
+    "A3 R23 fine page edge.017",
+    "A3 R23 fine page edge.018",
+    "A3 R23 fine page edge.019",
+    "A3 R23 fine page edge.020",
+    "A3 R23 fine page edge.021",
+    "A3 R23 fine page edge.022",
+    "A3 R23 fine page edge.023",
+    "A3 R23 fine page edge.024",
+    "A3 R23 fine page edge.025",
+    "A3 R23 fine page edge.026",
+    "A3 R23 fine page edge.027",
+    "A3 R23 fine page edge.028",
+    "A3 R23 fine page edge.029",
+    "A3 R23 fine page edge.030",
+    "A3 R23 fine page edge.031",
+    "A3 R23 fine page edge.032",
+    "A3 R23 fine page edge.033",
+    "A3 R23 fine page edge.034",
+    "A3 S3 board cover",
+    "A3 S3 board cover.001",
+    "A3 S3 cloth spine",
+    "A3 S3 cover artwork",
+    "A3 S3 paper block",
+    "A3 S3 spine foil rule",
+    "A3 S3 spine foil rule.001",
+    "A3 S3 spine number",
+    "A3 S3 spine title",
+    "A3 V44 leaf 0",
+    "A3 V44 leaf 1",
+    "A3 V44 leaf 2",
+    "A3 V44 leaf 3",
+    "A3 V44 leaf 4",
+    "A3 V44 leaf 5",
+    "A3 V44 leaf 6"
+   ],
+   "texts": [
+    "A3",
+    "BOTANICA"
+   ],
+   "labels": {
+    "A3 S3 spine number": "A3",
+    "A3 S3 spine title": "BOTANICA"
+   }
+  },
+  "A4": {
+   "row": 0,
+   "col": 3,
+   "pos": [
+    -0.18978527933359146,
+    1.8690770268440247,
+    0.43194594979286194
+   ],
+   "size": [
+    0.09107,
+    0.141,
+    0.09107
+   ],
+   "parts": [
+    "A4 R23 fine page edge",
+    "A4 R23 fine page edge.001",
+    "A4 R23 fine page edge.002",
+    "A4 R23 fine page edge.003",
+    "A4 R23 fine page edge.004",
+    "A4 R23 fine page edge.005",
+    "A4 R23 fine page edge.006",
+    "A4 R23 fine page edge.007",
+    "A4 R23 fine page edge.008",
+    "A4 R23 fine page edge.009",
+    "A4 R23 fine page edge.010",
+    "A4 R23 fine page edge.011",
+    "A4 R23 fine page edge.012",
+    "A4 R23 fine page edge.013",
+    "A4 R23 fine page edge.014",
+    "A4 R23 fine page edge.015",
+    "A4 R23 fine page edge.016",
+    "A4 R23 fine page edge.017",
+    "A4 R23 fine page edge.018",
+    "A4 R23 fine page edge.019",
+    "A4 R23 fine page edge.020",
+    "A4 R23 fine page edge.021",
+    "A4 R23 fine page edge.022",
+    "A4 R23 fine page edge.023",
+    "A4 R23 fine page edge.024",
+    "A4 R23 fine page edge.025",
+    "A4 R23 fine page edge.026",
+    "A4 R23 fine page edge.027",
+    "A4 R23 fine page edge.028",
+    "A4 R23 fine page edge.029",
+    "A4 R23 fine page edge.030",
+    "A4 R23 fine page edge.031",
+    "A4 R23 fine page edge.032",
+    "A4 R23 fine page edge.033",
+    "A4 R23 fine page edge.034",
+    "A4 S3 board cover",
+    "A4 S3 board cover.001",
+    "A4 S3 cloth spine",
+    "A4 S3 cover artwork",
+    "A4 S3 paper block",
+    "A4 S3 spine foil rule",
+    "A4 S3 spine foil rule.001",
+    "A4 S3 spine number",
+    "A4 S3 spine title",
+    "A4 V44 leaf 0",
+    "A4 V44 leaf 1",
+    "A4 V44 leaf 2",
+    "A4 V44 leaf 3",
+    "A4 V44 leaf 4",
+    "A4 V44 leaf 5",
+    "A4 V44 leaf 6"
+   ],
+   "texts": [
+    "A4",
+    "CHROMA"
+   ],
+   "labels": {
+    "A4 S3 spine number": "A4",
+    "A4 S3 spine title": "CHROMA"
+   }
+  },
+  "A5": {
+   "row": 0,
+   "col": 4,
+   "pos": [
+    -0.042205438017845154,
+    1.8660770654678345,
+    0.43194596469402313
+   ],
+   "size": [
+    0.08965,
+    0.135,
+    0.08965
+   ],
+   "parts": [
+    "A5 R23 fine page edge",
+    "A5 R23 fine page edge.001",
+    "A5 R23 fine page edge.002",
+    "A5 R23 fine page edge.003",
+    "A5 R23 fine page edge.004",
+    "A5 R23 fine page edge.005",
+    "A5 R23 fine page edge.006",
+    "A5 R23 fine page edge.007",
+    "A5 R23 fine page edge.008",
+    "A5 R23 fine page edge.009",
+    "A5 R23 fine page edge.010",
+    "A5 R23 fine page edge.011",
+    "A5 R23 fine page edge.012",
+    "A5 R23 fine page edge.013",
+    "A5 R23 fine page edge.014",
+    "A5 R23 fine page edge.015",
+    "A5 R23 fine page edge.016",
+    "A5 R23 fine page edge.017",
+    "A5 R23 fine page edge.018",
+    "A5 R23 fine page edge.019",
+    "A5 R23 fine page edge.020",
+    "A5 R23 fine page edge.021",
+    "A5 R23 fine page edge.022",
+    "A5 R23 fine page edge.023",
+    "A5 R23 fine page edge.024",
+    "A5 R23 fine page edge.025",
+    "A5 R23 fine page edge.026",
+    "A5 R23 fine page edge.027",
+    "A5 R23 fine page edge.028",
+    "A5 R23 fine page edge.029",
+    "A5 R23 fine page edge.030",
+    "A5 R23 fine page edge.031",
+    "A5 R23 fine page edge.032",
+    "A5 R23 fine page edge.033",
+    "A5 R23 fine page edge.034",
+    "A5 S3 board cover",
+    "A5 S3 board cover.001",
+    "A5 S3 cloth spine",
+    "A5 S3 cover artwork",
+    "A5 S3 paper block",
+    "A5 S3 spine foil rule",
+    "A5 S3 spine foil rule.001",
+    "A5 S3 spine number",
+    "A5 S3 spine title",
+    "A5 V44 leaf 0",
+    "A5 V44 leaf 1",
+    "A5 V44 leaf 2",
+    "A5 V44 leaf 3",
+    "A5 V44 leaf 4",
+    "A5 V44 leaf 5",
+    "A5 V44 leaf 6"
+   ],
+   "texts": [
+    "A5",
+    "TYPE STUDY"
+   ],
+   "labels": {
+    "A5 S3 spine number": "A5",
+    "A5 S3 spine title": "TYPE STUDY"
+   }
+  },
+  "B1": {
+   "row": 1,
+   "col": 0,
+   "pos": [
+    -0.6334706842899323,
+    1.6876091361045837,
+    0.4368249922990799
+   ],
+   "size": [
+    0.1296,
+    0.0856,
+    0.02965
+   ],
+   "parts": [
+    "B1 S3 AI tape label",
+    "B1 S3 cassette front",
+    "B1 S3 cassette gasket",
+    "B1 S3 cassette rear",
+    "B1 S3 exposed magnetic ribbon",
+    "B1 S3 head aperture",
+    "B1 S3 head aperture.001",
+    "B1 S3 head aperture.002",
+    "B1 S3 ivory spool",
+    "B1 S3 ivory spool.001",
+    "B1 S3 reel window inset",
+    "B1 S3 screw head",
+    "B1 S3 screw head.001",
+    "B1 S3 screw head.002",
+    "B1 S3 screw head.003",
+    "B1 S3 screw slot",
+    "B1 S3 screw slot.001",
+    "B1 S3 screw slot.002",
+    "B1 S3 screw slot.003",
+    "B1 S3 spindle aperture",
+    "B1 S3 spindle aperture.001",
+    "B1 S3 spindle tooth",
+    "B1 S3 spindle tooth.001",
+    "B1 S3 spindle tooth.002",
+    "B1 S3 spindle tooth.003",
+    "B1 S3 spindle tooth.004",
+    "B1 S3 spindle tooth.005",
+    "B1 S3 spindle tooth.006",
+    "B1 S3 spindle tooth.007",
+    "B1 S3 spindle tooth.008",
+    "B1 S3 spindle tooth.009",
+    "B1 S3 spindle tooth.010",
+    "B1 S3 spindle tooth.011",
+    "B1 S3 tape head bevel",
+    "B1 S3 wound magnetic tape",
+    "B1 S3 wound magnetic tape.001"
+   ],
+   "texts": [],
+   "labels": {}
+  },
+  "B2": {
+   "row": 1,
+   "col": 1,
+   "pos": [
+    -0.4858907610177994,
+    1.6876091361045837,
+    0.4368249922990799
+   ],
+   "size": [
+    0.1296,
+    0.0856,
+    0.02965
+   ],
+   "parts": [
+    "B2 S3 AI tape label",
+    "B2 S3 cassette front",
+    "B2 S3 cassette gasket",
+    "B2 S3 cassette rear",
+    "B2 S3 exposed magnetic ribbon",
+    "B2 S3 head aperture",
+    "B2 S3 head aperture.001",
+    "B2 S3 head aperture.002",
+    "B2 S3 ivory spool",
+    "B2 S3 ivory spool.001",
+    "B2 S3 reel window inset",
+    "B2 S3 screw head",
+    "B2 S3 screw head.001",
+    "B2 S3 screw head.002",
+    "B2 S3 screw head.003",
+    "B2 S3 screw slot",
+    "B2 S3 screw slot.001",
+    "B2 S3 screw slot.002",
+    "B2 S3 screw slot.003",
+    "B2 S3 spindle aperture",
+    "B2 S3 spindle aperture.001",
+    "B2 S3 spindle tooth",
+    "B2 S3 spindle tooth.001",
+    "B2 S3 spindle tooth.002",
+    "B2 S3 spindle tooth.003",
+    "B2 S3 spindle tooth.004",
+    "B2 S3 spindle tooth.005",
+    "B2 S3 spindle tooth.006",
+    "B2 S3 spindle tooth.007",
+    "B2 S3 spindle tooth.008",
+    "B2 S3 spindle tooth.009",
+    "B2 S3 spindle tooth.010",
+    "B2 S3 spindle tooth.011",
+    "B2 S3 tape head bevel",
+    "B2 S3 wound magnetic tape",
+    "B2 S3 wound magnetic tape.001"
+   ],
+   "texts": [],
+   "labels": {}
+  },
+  "B3": {
+   "row": 1,
+   "col": 2,
+   "pos": [
+    -0.33831101655960083,
+    1.6876091361045837,
+    0.4368249922990799
+   ],
+   "size": [
+    0.1296,
+    0.0856,
+    0.02965
+   ],
+   "parts": [
+    "B3 S3 AI tape label",
+    "B3 S3 cassette front",
+    "B3 S3 cassette gasket",
+    "B3 S3 cassette rear",
+    "B3 S3 exposed magnetic ribbon",
+    "B3 S3 head aperture",
+    "B3 S3 head aperture.001",
+    "B3 S3 head aperture.002",
+    "B3 S3 ivory spool",
+    "B3 S3 ivory spool.001",
+    "B3 S3 reel window inset",
+    "B3 S3 screw head",
+    "B3 S3 screw head.001",
+    "B3 S3 screw head.002",
+    "B3 S3 screw head.003",
+    "B3 S3 screw slot",
+    "B3 S3 screw slot.001",
+    "B3 S3 screw slot.002",
+    "B3 S3 screw slot.003",
+    "B3 S3 spindle aperture",
+    "B3 S3 spindle aperture.001",
+    "B3 S3 spindle tooth",
+    "B3 S3 spindle tooth.001",
+    "B3 S3 spindle tooth.002",
+    "B3 S3 spindle tooth.003",
+    "B3 S3 spindle tooth.004",
+    "B3 S3 spindle tooth.005",
+    "B3 S3 spindle tooth.006",
+    "B3 S3 spindle tooth.007",
+    "B3 S3 spindle tooth.008",
+    "B3 S3 spindle tooth.009",
+    "B3 S3 spindle tooth.010",
+    "B3 S3 spindle tooth.011",
+    "B3 S3 tape head bevel",
+    "B3 S3 wound magnetic tape",
+    "B3 S3 wound magnetic tape.001"
+   ],
+   "texts": [],
+   "labels": {}
+  },
+  "B4": {
+   "row": 1,
+   "col": 3,
+   "pos": [
+    -0.19073116034269333,
+    1.6876091361045837,
+    0.4368249922990799
+   ],
+   "size": [
+    0.1296,
+    0.0856,
+    0.02965
+   ],
+   "parts": [
+    "B4 S3 AI tape label",
+    "B4 S3 cassette front",
+    "B4 S3 cassette gasket",
+    "B4 S3 cassette rear",
+    "B4 S3 exposed magnetic ribbon",
+    "B4 S3 head aperture",
+    "B4 S3 head aperture.001",
+    "B4 S3 head aperture.002",
+    "B4 S3 ivory spool",
+    "B4 S3 ivory spool.001",
+    "B4 S3 reel window inset",
+    "B4 S3 screw head",
+    "B4 S3 screw head.001",
+    "B4 S3 screw head.002",
+    "B4 S3 screw head.003",
+    "B4 S3 screw slot",
+    "B4 S3 screw slot.001",
+    "B4 S3 screw slot.002",
+    "B4 S3 screw slot.003",
+    "B4 S3 spindle aperture",
+    "B4 S3 spindle aperture.001",
+    "B4 S3 spindle tooth",
+    "B4 S3 spindle tooth.001",
+    "B4 S3 spindle tooth.002",
+    "B4 S3 spindle tooth.003",
+    "B4 S3 spindle tooth.004",
+    "B4 S3 spindle tooth.005",
+    "B4 S3 spindle tooth.006",
+    "B4 S3 spindle tooth.007",
+    "B4 S3 spindle tooth.008",
+    "B4 S3 spindle tooth.009",
+    "B4 S3 spindle tooth.010",
+    "B4 S3 spindle tooth.011",
+    "B4 S3 tape head bevel",
+    "B4 S3 wound magnetic tape",
+    "B4 S3 wound magnetic tape.001"
+   ],
+   "texts": [],
+   "labels": {}
+  },
+  "B5": {
+   "row": 1,
+   "col": 4,
+   "pos": [
+    -0.043151313439011574,
+    1.6876091361045837,
+    0.4368249922990799
+   ],
+   "size": [
+    0.1296,
+    0.0856,
+    0.02965
+   ],
+   "parts": [
+    "B5 S3 AI tape label",
+    "B5 S3 cassette front",
+    "B5 S3 cassette gasket",
+    "B5 S3 cassette rear",
+    "B5 S3 exposed magnetic ribbon",
+    "B5 S3 head aperture",
+    "B5 S3 head aperture.001",
+    "B5 S3 head aperture.002",
+    "B5 S3 ivory spool",
+    "B5 S3 ivory spool.001",
+    "B5 S3 reel window inset",
+    "B5 S3 screw head",
+    "B5 S3 screw head.001",
+    "B5 S3 screw head.002",
+    "B5 S3 screw head.003",
+    "B5 S3 screw slot",
+    "B5 S3 screw slot.001",
+    "B5 S3 screw slot.002",
+    "B5 S3 screw slot.003",
+    "B5 S3 spindle aperture",
+    "B5 S3 spindle aperture.001",
+    "B5 S3 spindle tooth",
+    "B5 S3 spindle tooth.001",
+    "B5 S3 spindle tooth.002",
+    "B5 S3 spindle tooth.003",
+    "B5 S3 spindle tooth.004",
+    "B5 S3 spindle tooth.005",
+    "B5 S3 spindle tooth.006",
+    "B5 S3 spindle tooth.007",
+    "B5 S3 spindle tooth.008",
+    "B5 S3 spindle tooth.009",
+    "B5 S3 spindle tooth.010",
+    "B5 S3 spindle tooth.011",
+    "B5 S3 tape head bevel",
+    "B5 S3 wound magnetic tape",
+    "B5 S3 wound magnetic tape.001"
+   ],
+   "texts": [],
+   "labels": {}
+  },
+  "C1": {
+   "row": 2,
+   "col": 0,
+   "pos": [
+    -0.6334706246852875,
+    1.5336872935295105,
+    0.431999996304512
+   ],
+   "size": [
+    0.0809,
+    0.13202,
+    0.0809
+   ],
+   "parts": [
+    "C1 S3 printed coloured can",
+    "C1 S3 rolled metal rim",
+    "C1 S3 rolled metal rim.001",
+    "C1 S3 rolled metal rim.002",
+    "C1 V42 continuous printed sleeve",
+    "C1 V44 donor pull tab",
+    "C1 opening",
+    "C1 recessed can lid",
+    "C1 shaped aluminium can"
+   ],
+   "texts": [],
+   "labels": {}
+  },
+  "C2": {
+   "row": 2,
+   "col": 1,
+   "pos": [
+    -0.48589083552360535,
+    1.5336872935295105,
+    0.431999996304512
+   ],
+   "size": [
+    0.0809,
+    0.13202,
+    0.0809
+   ],
+   "parts": [
+    "C2 S3 printed coloured can",
+    "C2 S3 rolled metal rim",
+    "C2 S3 rolled metal rim.001",
+    "C2 S3 rolled metal rim.002",
+    "C2 V42 continuous printed sleeve",
+    "C2 V44 donor pull tab",
+    "C2 opening",
+    "C2 recessed can lid",
+    "C2 shaped aluminium can"
+   ],
+   "texts": [],
+   "labels": {}
+  },
+  "C3": {
+   "row": 2,
+   "col": 2,
+   "pos": [
+    -0.33831100165843964,
+    1.5336872935295105,
+    0.431999996304512
+   ],
+   "size": [
+    0.0809,
+    0.13202,
+    0.0809
+   ],
+   "parts": [
+    "C3 S3 printed coloured can",
+    "C3 S3 rolled metal rim",
+    "C3 S3 rolled metal rim.001",
+    "C3 S3 rolled metal rim.002",
+    "C3 V42 continuous printed sleeve",
+    "C3 V44 donor pull tab",
+    "C3 opening",
+    "C3 recessed can lid",
+    "C3 shaped aluminium can"
+   ],
+   "texts": [],
+   "labels": {}
+  },
+  "C4": {
+   "row": 2,
+   "col": 3,
+   "pos": [
+    -0.19073117524385452,
+    1.5336872935295105,
+    0.431999996304512
+   ],
+   "size": [
+    0.0809,
+    0.13202,
+    0.0809
+   ],
+   "parts": [
+    "C4 S3 printed coloured can",
+    "C4 S3 rolled metal rim",
+    "C4 S3 rolled metal rim.001",
+    "C4 S3 rolled metal rim.002",
+    "C4 V42 continuous printed sleeve",
+    "C4 V44 donor pull tab",
+    "C4 opening",
+    "C4 recessed can lid",
+    "C4 shaped aluminium can"
+   ],
+   "texts": [],
+   "labels": {}
+  },
+  "C5": {
+   "row": 2,
+   "col": 4,
+   "pos": [
+    -0.04315131832845509,
+    1.5336872935295105,
+    0.431999996304512
+   ],
+   "size": [
+    0.0809,
+    0.13202,
+    0.0809
+   ],
+   "parts": [
+    "C5 S3 printed coloured can",
+    "C5 S3 rolled metal rim",
+    "C5 S3 rolled metal rim.001",
+    "C5 S3 rolled metal rim.002",
+    "C5 V42 continuous printed sleeve",
+    "C5 V44 donor pull tab",
+    "C5 opening",
+    "C5 recessed can lid",
+    "C5 shaped aluminium can"
+   ],
+   "texts": [],
+   "labels": {}
+  },
+  "D1": {
+   "row": 3,
+   "col": 0,
+   "pos": [
+    -0.6334706246852875,
+    1.3764424324035645,
+    0.4320000112056732
+   ],
+   "size": [
+    0.116,
+    0.145,
+    0.056
+   ],
+   "parts": [
+    "D1 inflated portfolio foil bag",
+    "D1 portfolio code"
+   ],
+   "texts": [
+    "D1 / DESIGN"
+   ],
+   "labels": {
+    "D1 portfolio code": "D1 / DESIGN"
+   }
+  },
+  "D2": {
+   "row": 3,
+   "col": 1,
+   "pos": [
+    -0.48589082062244415,
+    1.3764424324035645,
+    0.4320000112056732
+   ],
+   "size": [
+    0.116,
+    0.145,
+    0.056
+   ],
+   "parts": [
+    "D2 inflated portfolio foil bag",
+    "D2 portfolio code"
+   ],
+   "texts": [
+    "D2 / DESIGN"
+   ],
+   "labels": {
+    "D2 portfolio code": "D2 / DESIGN"
+   }
+  },
+  "D3": {
+   "row": 3,
+   "col": 2,
+   "pos": [
+    -0.33831101655960083,
+    1.3764424324035645,
+    0.4320000112056732
+   ],
+   "size": [
+    0.116,
+    0.145,
+    0.056
+   ],
+   "parts": [
+    "D3 inflated portfolio foil bag",
+    "D3 portfolio code"
+   ],
+   "texts": [
+    "D3 / DESIGN"
+   ],
+   "labels": {
+    "D3 portfolio code": "D3 / DESIGN"
+   }
+  },
+  "D4": {
+   "row": 3,
+   "col": 3,
+   "pos": [
+    -0.19073116034269333,
+    1.3764424324035645,
+    0.4320000112056732
+   ],
+   "size": [
+    0.116,
+    0.145,
+    0.056
+   ],
+   "parts": [
+    "D4 inflated portfolio foil bag",
+    "D4 portfolio code"
+   ],
+   "texts": [
+    "D4 / DESIGN"
+   ],
+   "labels": {
+    "D4 portfolio code": "D4 / DESIGN"
+   }
+  },
+  "D5": {
+   "row": 3,
+   "col": 4,
+   "pos": [
+    -0.04315131716430187,
+    1.3764424324035645,
+    0.4320000112056732
+   ],
+   "size": [
+    0.116,
+    0.145,
+    0.056
+   ],
+   "parts": [
+    "D5 inflated portfolio foil bag",
+    "D5 portfolio code"
+   ],
+   "texts": [
+    "D5 / DESIGN"
+   ],
+   "labels": {
+    "D5 portfolio code": "D5 / DESIGN"
+   }
+  },
+  "E1": {
+   "row": 4,
+   "col": 0,
+   "pos": [
+    -0.6334721446037292,
+    1.182499647140503,
+    0.431999996304512
+   ],
+   "size": [
+    0.099,
+    0.096,
+    0.099
+   ],
+   "parts": [
+    "E1 R23 curved AI edition wrapper",
+    "E1 V42 upper capsule wrapper",
+    "E1 capsule equator",
+    "E1 clear capsule dome",
+    "E1 coloured capsule bottom"
+   ],
+   "texts": [],
+   "labels": {}
+  },
+  "E2": {
+   "row": 4,
+   "col": 1,
+   "pos": [
+    -0.48589232563972473,
+    1.182499647140503,
+    0.431999996304512
+   ],
+   "size": [
+    0.099,
+    0.096,
+    0.099
+   ],
+   "parts": [
+    "E2 R23 curved AI edition wrapper",
+    "E2 V42 upper capsule wrapper",
+    "E2 capsule equator",
+    "E2 clear capsule dome",
+    "E2 coloured capsule bottom"
+   ],
+   "texts": [],
+   "labels": {}
+  },
+  "E3": {
+   "row": 4,
+   "col": 2,
+   "pos": [
+    -0.3383125513792038,
+    1.182499647140503,
+    0.431999996304512
+   ],
+   "size": [
+    0.099,
+    0.096,
+    0.099
+   ],
+   "parts": [
+    "E3 R23 curved AI edition wrapper",
+    "E3 V42 upper capsule wrapper",
+    "E3 capsule equator",
+    "E3 clear capsule dome",
+    "E3 coloured capsule bottom"
+   ],
+   "texts": [],
+   "labels": {}
+  },
+  "E4": {
+   "row": 4,
+   "col": 3,
+   "pos": [
+    -0.19073273241519928,
+    1.182499647140503,
+    0.431999996304512
+   ],
+   "size": [
+    0.099,
+    0.096,
+    0.099
+   ],
+   "parts": [
+    "E4 R23 curved AI edition wrapper",
+    "E4 V42 upper capsule wrapper",
+    "E4 capsule equator",
+    "E4 clear capsule dome",
+    "E4 coloured capsule bottom"
+   ],
+   "texts": [],
+   "labels": {}
+  },
+  "E5": {
+   "row": 4,
+   "col": 4,
+   "pos": [
+    -0.043152911588549614,
+    1.182499647140503,
+    0.431999996304512
+   ],
+   "size": [
+    0.099,
+    0.096,
+    0.099
+   ],
+   "parts": [
+    "E5 R23 curved AI edition wrapper",
+    "E5 V42 upper capsule wrapper",
+    "E5 capsule equator",
+    "E5 clear capsule dome",
+    "E5 coloured capsule bottom"
+   ],
+   "texts": [],
+   "labels": {}
+  }
+ },
+ "layout": {
+  "machine": {
+   "pos": [
+    -0.2800000458955765,
+    1.1849999129772186,
+    0.15999998152256012
+   ],
+   "front": 0.30311,
+   "top": 2.1,
+   "screen": {
+    "x": 0.183,
+    "y": 1.485,
+    "z": 0.5745,
+    "w": 0.116,
+    "h": 0.19
+   },
+   "coin_slot": {
+    "x": 0.12,
+    "y": 0.905,
+    "z": 0.5545
+   },
+   "flap": {
+    "x": -0.31,
+    "y": 0.623,
+    "z": 0.568
+   }
+  },
+  "mailbox": {
+   "pos": [
+    1.0099999904632568,
+    1.0168998837471008,
+    0.1900000050663948
+   ],
+   "front": 0.0418,
+   "door": {
+    "x": 1.016,
+    "y": 0.895,
+    "z": 0.342
+   },
+   "slot": {
+    "x": 1.01,
+    "y": 1.11525,
+    "z": 0.2135
+   }
+  },
+  "pole": {
+   "pos": [
+    -1.2999999523162842,
+    1.9443050548434258,
+    -0.6200000047683716
+   ],
+   "lamp": [
+    -0.75,
+    3.198000192642212,
+    -0.6200000047683716
+   ]
+  },
+  "shelves": [
+   {
+    "row": "A",
+    "kind": "book",
+    "y": 1.86788,
+    "x": [
+     -0.6325247287750244,
+     -0.4849449247121811,
+     -0.33736512064933777,
+     -0.18978527933359146,
+     -0.042205438017845154
+    ],
+    "front": 0.43195
+   },
+   {
+    "row": "B",
+    "kind": "tape",
+    "y": 1.68761,
+    "x": [
+     -0.6334706842899323,
+     -0.4858907610177994,
+     -0.33831101655960083,
+     -0.19073116034269333,
+     -0.043151313439011574
+    ],
+    "front": 0.43682
+   },
+   {
+    "row": "C",
+    "kind": "can",
+    "y": 1.53369,
+    "x": [
+     -0.6334706246852875,
+     -0.48589083552360535,
+     -0.33831100165843964,
+     -0.19073117524385452,
+     -0.04315131832845509
+    ],
+    "front": 0.432
+   },
+   {
+    "row": "D",
+    "kind": "pouch",
+    "y": 1.37644,
+    "x": [
+     -0.6334706246852875,
+     -0.48589082062244415,
+     -0.33831101655960083,
+     -0.19073116034269333,
+     -0.04315131716430187
+    ],
+    "front": 0.432
+   },
+   {
+    "row": "E",
+    "kind": "capsule",
+    "y": 1.1825,
+    "x": [
+     -0.6334721446037292,
+     -0.48589232563972473,
+     -0.3383125513792038,
+     -0.19073273241519928,
+     -0.043152911588549614
+    ],
+    "front": 0.432
+   }
+  ]
+ },
+ "selector": {
+  "0:0": {
+   "name": "V3 selector lamp 0 0",
+   "pos": [
+    -0.6400000154972076,
+    1.102999985218048,
+    0.5559999942779541
+   ]
+  },
+  "0:1": {
+   "name": "V3 selector lamp 0 1",
+   "pos": [
+    -0.48499999940395355,
+    1.102999985218048,
+    0.5559999942779541
+   ]
+  },
+  "0:2": {
+   "name": "V3 selector lamp 0 2",
+   "pos": [
+    -0.32999999821186066,
+    1.102999985218048,
+    0.5559999942779541
+   ]
+  },
+  "0:3": {
+   "name": "V3 selector lamp 0 3",
+   "pos": [
+    -0.17500000447034836,
+    1.102999985218048,
+    0.5559999942779541
+   ]
+  },
+  "0:4": {
+   "name": "V3 selector lamp 0 4",
+   "pos": [
+    -0.019999999552965164,
+    1.102999985218048,
+    0.5559999942779541
+   ]
+  },
+  "1:0": {
+   "name": "V3 selector lamp 1 0",
+   "pos": [
+    -0.6400000154972076,
+    1.2739999890327454,
+    0.5559999942779541
+   ]
+  },
+  "1:1": {
+   "name": "V3 selector lamp 1 1",
+   "pos": [
+    -0.48499999940395355,
+    1.2739999890327454,
+    0.5559999942779541
+   ]
+  },
+  "1:2": {
+   "name": "V3 selector lamp 1 2",
+   "pos": [
+    -0.32999999821186066,
+    1.2739999890327454,
+    0.5559999942779541
+   ]
+  },
+  "1:3": {
+   "name": "V3 selector lamp 1 3",
+   "pos": [
+    -0.17500000447034836,
+    1.2739999890327454,
+    0.5559999942779541
+   ]
+  },
+  "1:4": {
+   "name": "V3 selector lamp 1 4",
+   "pos": [
+    -0.019999999552965164,
+    1.2739999890327454,
+    0.5559999942779541
+   ]
+  },
+  "2:0": {
+   "name": "V3 selector lamp 2 0",
+   "pos": [
+    -0.6400000154972076,
+    1.4449999928474426,
+    0.5559999942779541
+   ]
+  },
+  "2:1": {
+   "name": "V3 selector lamp 2 1",
+   "pos": [
+    -0.48499999940395355,
+    1.4449999928474426,
+    0.5559999942779541
+   ]
+  },
+  "2:2": {
+   "name": "V3 selector lamp 2 2",
+   "pos": [
+    -0.32999999821186066,
+    1.4449999928474426,
+    0.5559999942779541
+   ]
+  },
+  "2:3": {
+   "name": "V3 selector lamp 2 3",
+   "pos": [
+    -0.17500000447034836,
+    1.4449999928474426,
+    0.5559999942779541
+   ]
+  },
+  "2:4": {
+   "name": "V3 selector lamp 2 4",
+   "pos": [
+    -0.019999999552965164,
+    1.4449999928474426,
+    0.5559999942779541
+   ]
+  },
+  "3:0": {
+   "name": "V3 selector lamp 3 0",
+   "pos": [
+    -0.6400000154972076,
+    1.61599999666214,
+    0.5559999942779541
+   ]
+  },
+  "3:1": {
+   "name": "V3 selector lamp 3 1",
+   "pos": [
+    -0.48499999940395355,
+    1.61599999666214,
+    0.5559999942779541
+   ]
+  },
+  "3:2": {
+   "name": "V3 selector lamp 3 2",
+   "pos": [
+    -0.32999999821186066,
+    1.61599999666214,
+    0.5559999942779541
+   ]
+  },
+  "3:3": {
+   "name": "V3 selector lamp 3 3",
+   "pos": [
+    -0.17500000447034836,
+    1.61599999666214,
+    0.5559999942779541
+   ]
+  },
+  "3:4": {
+   "name": "V3 selector lamp 3 4",
+   "pos": [
+    -0.019999999552965164,
+    1.61599999666214,
+    0.5559999942779541
+   ]
+  },
+  "4:0": {
+   "name": "V3 selector lamp 4 0",
+   "pos": [
+    -0.6400000154972076,
+    1.7870000004768372,
+    0.5559999942779541
+   ]
+  },
+  "4:1": {
+   "name": "V3 selector lamp 4 1",
+   "pos": [
+    -0.48499999940395355,
+    1.7870000004768372,
+    0.5559999942779541
+   ]
+  },
+  "4:2": {
+   "name": "V3 selector lamp 4 2",
+   "pos": [
+    -0.32999999821186066,
+    1.7870000004768372,
+    0.5559999942779541
+   ]
+  },
+  "4:3": {
+   "name": "V3 selector lamp 4 3",
+   "pos": [
+    -0.17500000447034836,
+    1.7870000004768372,
+    0.5559999942779541
+   ]
+  },
+  "4:4": {
+   "name": "V3 selector lamp 4 4",
+   "pos": [
+    -0.019999999552965164,
+    1.7870000004768372,
+    0.5559999942779541
+   ]
+  }
+ },
+ "stocks": {
+  "A1": [
+   {
+    "name": "Portfolio A1 | CITY GRID",
+    "title": "CITY GRID",
+    "index": 0,
+    "pos": [
+     -0.6325247287750244,
+     1.868077039718628,
+     0.43194594979286194
+    ],
+    "size": [
+     0.08895,
+     0.139,
+     0.08895
+    ]
+   },
+   {
+    "name": "Portfolio A1 | CITY GRID stock 1",
+    "title": "CITY GRID",
+    "index": 1,
+    "pos": [
+     -0.6325246691703796,
+     1.868077039718628,
+     0.3174959719181061
+    ],
+    "size": [
+     0.08895,
+     0.139,
+     0.08895
+    ]
+   },
+   {
+    "name": "Portfolio A1 | CITY GRID stock 2",
+    "title": "CITY GRID",
+    "index": 2,
+    "pos": [
+     -0.6325247287750244,
+     1.868077039718628,
+     0.20304596424102783
+    ],
+    "size": [
+     0.08895,
+     0.139,
+     0.08895
+    ]
+   },
+   {
+    "name": "Portfolio A1 | CITY GRID stock 3",
+    "title": "CITY GRID",
+    "index": 3,
+    "pos": [
+     -0.6325247287750244,
+     1.868077039718628,
+     0.08859598636627197
+    ],
+    "size": [
+     0.08895,
+     0.139,
+     0.08895
+    ]
+   }
+  ],
+  "A2": [
+   {
+    "name": "Portfolio A2 | MOON ATLAS",
+    "title": "MOON ATLAS",
+    "index": 0,
+    "pos": [
+     -0.4849449247121811,
+     1.8720768094062805,
+     0.43194591999053955
+    ],
+    "size": [
+     0.09319,
+     0.147,
+     0.09319
+    ]
+   },
+   {
+    "name": "Portfolio A2 | MOON ATLAS stock 1",
+    "title": "MOON ATLAS",
+    "index": 1,
+    "pos": [
+     -0.4849449098110199,
+     1.8720768094062805,
+     0.3174959421157837
+    ],
+    "size": [
+     0.09319,
+     0.147,
+     0.09319
+    ]
+   },
+   {
+    "name": "Portfolio A2 | MOON ATLAS stock 2",
+    "title": "MOON ATLAS",
+    "index": 2,
+    "pos": [
+     -0.4849449247121811,
+     1.8720768094062805,
+     0.20304596424102783
+    ],
+    "size": [
+     0.09319,
+     0.147,
+     0.09319
+    ]
+   },
+   {
+    "name": "Portfolio A2 | MOON ATLAS stock 3",
+    "title": "MOON ATLAS",
+    "index": 3,
+    "pos": [
+     -0.4849449247121811,
+     1.8720768094062805,
+     0.0885959267616272
+    ],
+    "size": [
+     0.09319,
+     0.147,
+     0.09319
+    ]
+   }
+  ],
+  "A3": [
+   {
+    "name": "Portfolio A3 | BOTANICA",
+    "title": "BOTANICA",
+    "index": 0,
+    "pos": [
+     -0.33736512064933777,
+     1.8640767931938171,
+     0.43194594979286194
+    ],
+    "size": [
+     0.08682,
+     0.131,
+     0.08682
+    ]
+   },
+   {
+    "name": "Portfolio A3 | BOTANICA stock 1",
+    "title": "BOTANICA",
+    "index": 1,
+    "pos": [
+     -0.33736512064933777,
+     1.8640767931938171,
+     0.3174959719181061
+    ],
+    "size": [
+     0.08682,
+     0.131,
+     0.08682
+    ]
+   },
+   {
+    "name": "Portfolio A3 | BOTANICA stock 2",
+    "title": "BOTANICA",
+    "index": 2,
+    "pos": [
+     -0.3373651057481766,
+     1.8640767931938171,
+     0.20304596424102783
+    ],
+    "size": [
+     0.08682,
+     0.131,
+     0.08682
+    ]
+   },
+   {
+    "name": "Portfolio A3 | BOTANICA stock 3",
+    "title": "BOTANICA",
+    "index": 3,
+    "pos": [
+     -0.33736512064933777,
+     1.8640767931938171,
+     0.08859595656394958
+    ],
+    "size": [
+     0.08682,
+     0.131,
+     0.08682
+    ]
+   }
+  ],
+  "A4": [
+   {
+    "name": "Portfolio A4 | CHROMA",
+    "title": "CHROMA",
+    "index": 0,
+    "pos": [
+     -0.18978527933359146,
+     1.8690770268440247,
+     0.43194594979286194
+    ],
+    "size": [
+     0.09107,
+     0.141,
+     0.09107
+    ]
+   },
+   {
+    "name": "Portfolio A4 | CHROMA stock 1",
+    "title": "CHROMA",
+    "index": 1,
+    "pos": [
+     -0.18978524953126907,
+     1.8690770268440247,
+     0.3174959719181061
+    ],
+    "size": [
+     0.09107,
+     0.141,
+     0.09107
+    ]
+   },
+   {
+    "name": "Portfolio A4 | CHROMA stock 2",
+    "title": "CHROMA",
+    "index": 2,
+    "pos": [
+     -0.18978527933359146,
+     1.8690770268440247,
+     0.20304599404335022
+    ],
+    "size": [
+     0.09107,
+     0.141,
+     0.09107
+    ]
+   },
+   {
+    "name": "Portfolio A4 | CHROMA stock 3",
+    "title": "CHROMA",
+    "index": 3,
+    "pos": [
+     -0.18978527933359146,
+     1.8690770268440247,
+     0.08859601616859436
+    ],
+    "size": [
+     0.09107,
+     0.141,
+     0.09107
+    ]
+   }
+  ],
+  "A5": [
+   {
+    "name": "Portfolio A5 | TYPE STUDY",
+    "title": "TYPE STUDY",
+    "index": 0,
+    "pos": [
+     -0.042205438017845154,
+     1.8660770654678345,
+     0.43194596469402313
+    ],
+    "size": [
+     0.08965,
+     0.135,
+     0.08965
+    ]
+   },
+   {
+    "name": "Portfolio A5 | TYPE STUDY stock 1",
+    "title": "TYPE STUDY",
+    "index": 1,
+    "pos": [
+     -0.042205408215522766,
+     1.8660770654678345,
+     0.3174959868192673
+    ],
+    "size": [
+     0.08965,
+     0.135,
+     0.08965
+    ]
+   },
+   {
+    "name": "Portfolio A5 | TYPE STUDY stock 2",
+    "title": "TYPE STUDY",
+    "index": 2,
+    "pos": [
+     -0.042205408215522766,
+     1.8660770654678345,
+     0.20304599404335022
+    ],
+    "size": [
+     0.08965,
+     0.135,
+     0.08965
+    ]
+   },
+   {
+    "name": "Portfolio A5 | TYPE STUDY stock 3",
+    "title": "TYPE STUDY",
+    "index": 3,
+    "pos": [
+     -0.042205408215522766,
+     1.8660770654678345,
+     0.08859600126743317
+    ],
+    "size": [
+     0.08965,
+     0.135,
+     0.08965
+    ]
+   }
+  ],
+  "B1": [
+   {
+    "name": "Portfolio B1 | NIGHT LOOP",
+    "title": "NIGHT LOOP",
+    "index": 0,
+    "pos": [
+     -0.6334706842899323,
+     1.6876091361045837,
+     0.4368249922990799
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B1 | NIGHT LOOP stock 1",
+    "title": "NIGHT LOOP",
+    "index": 1,
+    "pos": [
+     -0.6334706842899323,
+     1.6876091361045837,
+     0.3951749950647354
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B1 | NIGHT LOOP stock 2",
+    "title": "NIGHT LOOP",
+    "index": 2,
+    "pos": [
+     -0.6334706842899323,
+     1.6876091361045837,
+     0.35352499783039093
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B1 | NIGHT LOOP stock 3",
+    "title": "NIGHT LOOP",
+    "index": 3,
+    "pos": [
+     -0.6334706842899323,
+     1.6876091361045837,
+     0.31187498569488525
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B1 | NIGHT LOOP stock 4",
+    "title": "NIGHT LOOP",
+    "index": 4,
+    "pos": [
+     -0.6334706842899323,
+     1.6876091361045837,
+     0.27022498846054077
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B1 | NIGHT LOOP stock 5",
+    "title": "NIGHT LOOP",
+    "index": 5,
+    "pos": [
+     -0.6334706842899323,
+     1.6876091361045837,
+     0.2285749763250351
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B1 | NIGHT LOOP stock 6",
+    "title": "NIGHT LOOP",
+    "index": 6,
+    "pos": [
+     -0.6334706842899323,
+     1.6876091361045837,
+     0.1869249790906906
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B1 | NIGHT LOOP stock 7",
+    "title": "NIGHT LOOP",
+    "index": 7,
+    "pos": [
+     -0.6334706842899323,
+     1.6876091361045837,
+     0.14527498185634613
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B1 | NIGHT LOOP stock 8",
+    "title": "NIGHT LOOP",
+    "index": 8,
+    "pos": [
+     -0.6334706842899323,
+     1.6876091361045837,
+     0.10362498462200165
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B1 | NIGHT LOOP stock 9",
+    "title": "NIGHT LOOP",
+    "index": 9,
+    "pos": [
+     -0.6334706842899323,
+     1.6876091361045837,
+     0.06197495758533478
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B1 | NIGHT LOOP stock 10",
+    "title": "NIGHT LOOP",
+    "index": 10,
+    "pos": [
+     -0.6334706842899323,
+     1.6876091361045837,
+     0.020324960350990295
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   }
+  ],
+  "B2": [
+   {
+    "name": "Portfolio B2 | FRAME STUDY",
+    "title": "FRAME STUDY",
+    "index": 0,
+    "pos": [
+     -0.4858907610177994,
+     1.6876091361045837,
+     0.4368249922990799
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B2 | FRAME STUDY stock 1",
+    "title": "FRAME STUDY",
+    "index": 1,
+    "pos": [
+     -0.4858907610177994,
+     1.6876091361045837,
+     0.3951749950647354
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B2 | FRAME STUDY stock 2",
+    "title": "FRAME STUDY",
+    "index": 2,
+    "pos": [
+     -0.4858907610177994,
+     1.6876091361045837,
+     0.35352499783039093
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B2 | FRAME STUDY stock 3",
+    "title": "FRAME STUDY",
+    "index": 3,
+    "pos": [
+     -0.4858907610177994,
+     1.6876091361045837,
+     0.31187498569488525
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B2 | FRAME STUDY stock 4",
+    "title": "FRAME STUDY",
+    "index": 4,
+    "pos": [
+     -0.4858907610177994,
+     1.6876091361045837,
+     0.27022498846054077
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B2 | FRAME STUDY stock 5",
+    "title": "FRAME STUDY",
+    "index": 5,
+    "pos": [
+     -0.4858907610177994,
+     1.6876091361045837,
+     0.2285749763250351
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B2 | FRAME STUDY stock 6",
+    "title": "FRAME STUDY",
+    "index": 6,
+    "pos": [
+     -0.4858907610177994,
+     1.6876091361045837,
+     0.1869249790906906
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B2 | FRAME STUDY stock 7",
+    "title": "FRAME STUDY",
+    "index": 7,
+    "pos": [
+     -0.4858907610177994,
+     1.6876091361045837,
+     0.14527498185634613
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B2 | FRAME STUDY stock 8",
+    "title": "FRAME STUDY",
+    "index": 8,
+    "pos": [
+     -0.4858907610177994,
+     1.6876091361045837,
+     0.10362498462200165
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B2 | FRAME STUDY stock 9",
+    "title": "FRAME STUDY",
+    "index": 9,
+    "pos": [
+     -0.4858907610177994,
+     1.6876091361045837,
+     0.06197495758533478
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B2 | FRAME STUDY stock 10",
+    "title": "FRAME STUDY",
+    "index": 10,
+    "pos": [
+     -0.4858907610177994,
+     1.6876091361045837,
+     0.020324960350990295
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   }
+  ],
+  "B3": [
+   {
+    "name": "Portfolio B3 | MOTION NOTES",
+    "title": "MOTION NOTES",
+    "index": 0,
+    "pos": [
+     -0.33831101655960083,
+     1.6876091361045837,
+     0.4368249922990799
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B3 | MOTION NOTES stock 1",
+    "title": "MOTION NOTES",
+    "index": 1,
+    "pos": [
+     -0.33831101655960083,
+     1.6876091361045837,
+     0.3951749950647354
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B3 | MOTION NOTES stock 2",
+    "title": "MOTION NOTES",
+    "index": 2,
+    "pos": [
+     -0.33831101655960083,
+     1.6876091361045837,
+     0.35352499783039093
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B3 | MOTION NOTES stock 3",
+    "title": "MOTION NOTES",
+    "index": 3,
+    "pos": [
+     -0.33831101655960083,
+     1.6876091361045837,
+     0.31187498569488525
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B3 | MOTION NOTES stock 4",
+    "title": "MOTION NOTES",
+    "index": 4,
+    "pos": [
+     -0.33831101655960083,
+     1.6876091361045837,
+     0.27022498846054077
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B3 | MOTION NOTES stock 5",
+    "title": "MOTION NOTES",
+    "index": 5,
+    "pos": [
+     -0.33831101655960083,
+     1.6876091361045837,
+     0.2285749763250351
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B3 | MOTION NOTES stock 6",
+    "title": "MOTION NOTES",
+    "index": 6,
+    "pos": [
+     -0.33831101655960083,
+     1.6876091361045837,
+     0.1869249790906906
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B3 | MOTION NOTES stock 7",
+    "title": "MOTION NOTES",
+    "index": 7,
+    "pos": [
+     -0.33831101655960083,
+     1.6876091361045837,
+     0.14527498185634613
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B3 | MOTION NOTES stock 8",
+    "title": "MOTION NOTES",
+    "index": 8,
+    "pos": [
+     -0.33831101655960083,
+     1.6876091361045837,
+     0.10362498462200165
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B3 | MOTION NOTES stock 9",
+    "title": "MOTION NOTES",
+    "index": 9,
+    "pos": [
+     -0.33831101655960083,
+     1.6876091361045837,
+     0.06197495758533478
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B3 | MOTION NOTES stock 10",
+    "title": "MOTION NOTES",
+    "index": 10,
+    "pos": [
+     -0.33831101655960083,
+     1.6876091361045837,
+     0.020324960350990295
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   }
+  ],
+  "B4": [
+   {
+    "name": "Portfolio B4 | CITY CUT",
+    "title": "CITY CUT",
+    "index": 0,
+    "pos": [
+     -0.19073116034269333,
+     1.6876091361045837,
+     0.4368249922990799
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B4 | CITY CUT stock 1",
+    "title": "CITY CUT",
+    "index": 1,
+    "pos": [
+     -0.19073116034269333,
+     1.6876091361045837,
+     0.3951749950647354
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B4 | CITY CUT stock 2",
+    "title": "CITY CUT",
+    "index": 2,
+    "pos": [
+     -0.19073116034269333,
+     1.6876091361045837,
+     0.35352499783039093
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B4 | CITY CUT stock 3",
+    "title": "CITY CUT",
+    "index": 3,
+    "pos": [
+     -0.19073116034269333,
+     1.6876091361045837,
+     0.31187498569488525
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B4 | CITY CUT stock 4",
+    "title": "CITY CUT",
+    "index": 4,
+    "pos": [
+     -0.19073116034269333,
+     1.6876091361045837,
+     0.27022498846054077
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B4 | CITY CUT stock 5",
+    "title": "CITY CUT",
+    "index": 5,
+    "pos": [
+     -0.19073116034269333,
+     1.6876091361045837,
+     0.2285749763250351
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B4 | CITY CUT stock 6",
+    "title": "CITY CUT",
+    "index": 6,
+    "pos": [
+     -0.19073116034269333,
+     1.6876091361045837,
+     0.1869249790906906
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B4 | CITY CUT stock 7",
+    "title": "CITY CUT",
+    "index": 7,
+    "pos": [
+     -0.19073116034269333,
+     1.6876091361045837,
+     0.14527498185634613
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B4 | CITY CUT stock 8",
+    "title": "CITY CUT",
+    "index": 8,
+    "pos": [
+     -0.19073116034269333,
+     1.6876091361045837,
+     0.10362498462200165
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B4 | CITY CUT stock 9",
+    "title": "CITY CUT",
+    "index": 9,
+    "pos": [
+     -0.19073116034269333,
+     1.6876091361045837,
+     0.06197495758533478
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B4 | CITY CUT stock 10",
+    "title": "CITY CUT",
+    "index": 10,
+    "pos": [
+     -0.19073116034269333,
+     1.6876091361045837,
+     0.020324960350990295
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   }
+  ],
+  "B5": [
+   {
+    "name": "Portfolio B5 | LIGHT TRACE",
+    "title": "LIGHT TRACE",
+    "index": 0,
+    "pos": [
+     -0.043151313439011574,
+     1.6876091361045837,
+     0.4368249922990799
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B5 | LIGHT TRACE stock 1",
+    "title": "LIGHT TRACE",
+    "index": 1,
+    "pos": [
+     -0.043151313439011574,
+     1.6876091361045837,
+     0.3951749950647354
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B5 | LIGHT TRACE stock 2",
+    "title": "LIGHT TRACE",
+    "index": 2,
+    "pos": [
+     -0.043151313439011574,
+     1.6876091361045837,
+     0.35352499783039093
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B5 | LIGHT TRACE stock 3",
+    "title": "LIGHT TRACE",
+    "index": 3,
+    "pos": [
+     -0.043151313439011574,
+     1.6876091361045837,
+     0.31187498569488525
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B5 | LIGHT TRACE stock 4",
+    "title": "LIGHT TRACE",
+    "index": 4,
+    "pos": [
+     -0.043151313439011574,
+     1.6876091361045837,
+     0.27022498846054077
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B5 | LIGHT TRACE stock 5",
+    "title": "LIGHT TRACE",
+    "index": 5,
+    "pos": [
+     -0.043151313439011574,
+     1.6876091361045837,
+     0.2285749763250351
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B5 | LIGHT TRACE stock 6",
+    "title": "LIGHT TRACE",
+    "index": 6,
+    "pos": [
+     -0.043151313439011574,
+     1.6876091361045837,
+     0.1869249790906906
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B5 | LIGHT TRACE stock 7",
+    "title": "LIGHT TRACE",
+    "index": 7,
+    "pos": [
+     -0.043151313439011574,
+     1.6876091361045837,
+     0.14527498185634613
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B5 | LIGHT TRACE stock 8",
+    "title": "LIGHT TRACE",
+    "index": 8,
+    "pos": [
+     -0.043151313439011574,
+     1.6876091361045837,
+     0.10362498462200165
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B5 | LIGHT TRACE stock 9",
+    "title": "LIGHT TRACE",
+    "index": 9,
+    "pos": [
+     -0.043151313439011574,
+     1.6876091361045837,
+     0.06197495758533478
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   },
+   {
+    "name": "Portfolio B5 | LIGHT TRACE stock 10",
+    "title": "LIGHT TRACE",
+    "index": 10,
+    "pos": [
+     -0.043151313439011574,
+     1.6876091361045837,
+     0.020324960350990295
+    ],
+    "size": [
+     0.1296,
+     0.0856,
+     0.02965
+    ]
+   }
+  ],
+  "C1": [
+   {
+    "name": "Portfolio C1 | NEON ROOM",
+    "title": "NEON ROOM",
+    "index": 0,
+    "pos": [
+     -0.6334706246852875,
+     1.5336872935295105,
+     0.431999996304512
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C1 | NEON ROOM stock 1",
+    "title": "NEON ROOM",
+    "index": 1,
+    "pos": [
+     -0.6334706246852875,
+     1.5336872935295105,
+     0.3395500034093857
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C1 | NEON ROOM stock 2",
+    "title": "NEON ROOM",
+    "index": 2,
+    "pos": [
+     -0.6334706246852875,
+     1.5336872935295105,
+     0.24709998816251755
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C1 | NEON ROOM stock 3",
+    "title": "NEON ROOM",
+    "index": 3,
+    "pos": [
+     -0.6334706246852875,
+     1.5336872935295105,
+     0.1546499878168106
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C1 | NEON ROOM stock 4",
+    "title": "NEON ROOM",
+    "index": 4,
+    "pos": [
+     -0.6334706246852875,
+     1.5336872935295105,
+     0.06219999399036169
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   }
+  ],
+  "C2": [
+   {
+    "name": "Portfolio C2 | SOFT BODY",
+    "title": "SOFT BODY",
+    "index": 0,
+    "pos": [
+     -0.48589083552360535,
+     1.5336872935295105,
+     0.431999996304512
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C2 | SOFT BODY stock 1",
+    "title": "SOFT BODY",
+    "index": 1,
+    "pos": [
+     -0.48589083552360535,
+     1.5336872935295105,
+     0.3395500034093857
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C2 | SOFT BODY stock 2",
+    "title": "SOFT BODY",
+    "index": 2,
+    "pos": [
+     -0.48589083552360535,
+     1.5336872935295105,
+     0.24709998816251755
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C2 | SOFT BODY stock 3",
+    "title": "SOFT BODY",
+    "index": 3,
+    "pos": [
+     -0.48589083552360535,
+     1.5336872935295105,
+     0.1546499878168106
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C2 | SOFT BODY stock 4",
+    "title": "SOFT BODY",
+    "index": 4,
+    "pos": [
+     -0.48589083552360535,
+     1.5336872935295105,
+     0.06219999399036169
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   }
+  ],
+  "C3": [
+   {
+    "name": "Portfolio C3 | ORBIT",
+    "title": "ORBIT",
+    "index": 0,
+    "pos": [
+     -0.33831100165843964,
+     1.5336872935295105,
+     0.431999996304512
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C3 | ORBIT stock 1",
+    "title": "ORBIT",
+    "index": 1,
+    "pos": [
+     -0.33831100165843964,
+     1.5336872935295105,
+     0.3395500034093857
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C3 | ORBIT stock 2",
+    "title": "ORBIT",
+    "index": 2,
+    "pos": [
+     -0.33831100165843964,
+     1.5336872935295105,
+     0.24709998071193695
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C3 | ORBIT stock 3",
+    "title": "ORBIT",
+    "index": 3,
+    "pos": [
+     -0.33831100165843964,
+     1.5336872935295105,
+     0.1546499878168106
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C3 | ORBIT stock 4",
+    "title": "ORBIT",
+    "index": 4,
+    "pos": [
+     -0.33831100165843964,
+     1.5336872935295105,
+     0.06219999399036169
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   }
+  ],
+  "C4": [
+   {
+    "name": "Portfolio C4 | LIQUID LIGHT",
+    "title": "LIQUID LIGHT",
+    "index": 0,
+    "pos": [
+     -0.19073117524385452,
+     1.5336872935295105,
+     0.431999996304512
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C4 | LIQUID LIGHT stock 1",
+    "title": "LIQUID LIGHT",
+    "index": 1,
+    "pos": [
+     -0.19073117524385452,
+     1.5336872935295105,
+     0.3395500034093857
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C4 | LIQUID LIGHT stock 2",
+    "title": "LIQUID LIGHT",
+    "index": 2,
+    "pos": [
+     -0.19073117524385452,
+     1.5336872935295105,
+     0.24709999561309814
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C4 | LIQUID LIGHT stock 3",
+    "title": "LIQUID LIGHT",
+    "index": 3,
+    "pos": [
+     -0.19073117524385452,
+     1.5336872935295105,
+     0.1546499915421009
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C4 | LIQUID LIGHT stock 4",
+    "title": "LIQUID LIGHT",
+    "index": 4,
+    "pos": [
+     -0.19073117524385452,
+     1.5336872935295105,
+     0.06219999399036169
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   }
+  ],
+  "C5": [
+   {
+    "name": "Portfolio C5 | MINI WORLD",
+    "title": "MINI WORLD",
+    "index": 0,
+    "pos": [
+     -0.04315131832845509,
+     1.5336872935295105,
+     0.431999996304512
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C5 | MINI WORLD stock 1",
+    "title": "MINI WORLD",
+    "index": 1,
+    "pos": [
+     -0.04315131832845509,
+     1.5336872935295105,
+     0.3395500034093857
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C5 | MINI WORLD stock 2",
+    "title": "MINI WORLD",
+    "index": 2,
+    "pos": [
+     -0.04315131832845509,
+     1.5336872935295105,
+     0.24709999561309814
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C5 | MINI WORLD stock 3",
+    "title": "MINI WORLD",
+    "index": 3,
+    "pos": [
+     -0.04315131832845509,
+     1.5336872935295105,
+     0.1546499915421009
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   },
+   {
+    "name": "Portfolio C5 | MINI WORLD stock 4",
+    "title": "MINI WORLD",
+    "index": 4,
+    "pos": [
+     -0.04315131832845509,
+     1.5336872935295105,
+     0.06219999399036169
+    ],
+    "size": [
+     0.0809,
+     0.13202,
+     0.0809
+    ]
+   }
+  ],
+  "D1": [
+   {
+    "name": "Portfolio D1 | PAPER PLAY",
+    "title": "PAPER PLAY",
+    "index": 0,
+    "pos": [
+     -0.6334706246852875,
+     1.3764424324035645,
+     0.4320000112056732
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D1 | PAPER PLAY stock 1",
+    "title": "PAPER PLAY",
+    "index": 1,
+    "pos": [
+     -0.6334706246852875,
+     1.3764424324035645,
+     0.36400002241134644
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D1 | PAPER PLAY stock 2",
+    "title": "PAPER PLAY",
+    "index": 2,
+    "pos": [
+     -0.6334706246852875,
+     1.3764424324035645,
+     0.29600000381469727
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D1 | PAPER PLAY stock 3",
+    "title": "PAPER PLAY",
+    "index": 3,
+    "pos": [
+     -0.6334706246852875,
+     1.3764424324035645,
+     0.22800003737211227
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D1 | PAPER PLAY stock 4",
+    "title": "PAPER PLAY",
+    "index": 4,
+    "pos": [
+     -0.6334706246852875,
+     1.3764424324035645,
+     0.1600000262260437
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D1 | PAPER PLAY stock 5",
+    "title": "PAPER PLAY",
+    "index": 5,
+    "pos": [
+     -0.6334706246852875,
+     1.3764424324035645,
+     0.09200003743171692
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   }
+  ],
+  "D2": [
+   {
+    "name": "Portfolio D2 | RED SIGNAL",
+    "title": "RED SIGNAL",
+    "index": 0,
+    "pos": [
+     -0.48589082062244415,
+     1.3764424324035645,
+     0.4320000112056732
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D2 | RED SIGNAL stock 1",
+    "title": "RED SIGNAL",
+    "index": 1,
+    "pos": [
+     -0.48589082062244415,
+     1.3764424324035645,
+     0.36400002241134644
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D2 | RED SIGNAL stock 2",
+    "title": "RED SIGNAL",
+    "index": 2,
+    "pos": [
+     -0.48589082062244415,
+     1.3764424324035645,
+     0.29600000381469727
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D2 | RED SIGNAL stock 3",
+    "title": "RED SIGNAL",
+    "index": 3,
+    "pos": [
+     -0.48589082062244415,
+     1.3764424324035645,
+     0.22800003737211227
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D2 | RED SIGNAL stock 4",
+    "title": "RED SIGNAL",
+    "index": 4,
+    "pos": [
+     -0.48589082062244415,
+     1.3764424324035645,
+     0.1600000262260437
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D2 | RED SIGNAL stock 5",
+    "title": "RED SIGNAL",
+    "index": 5,
+    "pos": [
+     -0.48589082062244415,
+     1.3764424324035645,
+     0.09200003743171692
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   }
+  ],
+  "D3": [
+   {
+    "name": "Portfolio D3 | GREEN FORM",
+    "title": "GREEN FORM",
+    "index": 0,
+    "pos": [
+     -0.33831101655960083,
+     1.3764424324035645,
+     0.4320000112056732
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D3 | GREEN FORM stock 1",
+    "title": "GREEN FORM",
+    "index": 1,
+    "pos": [
+     -0.33831101655960083,
+     1.3764424324035645,
+     0.36400002241134644
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D3 | GREEN FORM stock 2",
+    "title": "GREEN FORM",
+    "index": 2,
+    "pos": [
+     -0.33831101655960083,
+     1.3764424324035645,
+     0.29600000381469727
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D3 | GREEN FORM stock 3",
+    "title": "GREEN FORM",
+    "index": 3,
+    "pos": [
+     -0.33831101655960083,
+     1.3764424324035645,
+     0.22800003737211227
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D3 | GREEN FORM stock 4",
+    "title": "GREEN FORM",
+    "index": 4,
+    "pos": [
+     -0.33831101655960083,
+     1.3764424324035645,
+     0.1600000262260437
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D3 | GREEN FORM stock 5",
+    "title": "GREEN FORM",
+    "index": 5,
+    "pos": [
+     -0.33831101655960083,
+     1.3764424324035645,
+     0.09200003743171692
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   }
+  ],
+  "D4": [
+   {
+    "name": "Portfolio D4 | SOFT FUTURE",
+    "title": "SOFT FUTURE",
+    "index": 0,
+    "pos": [
+     -0.19073116034269333,
+     1.3764424324035645,
+     0.4320000112056732
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D4 | SOFT FUTURE stock 1",
+    "title": "SOFT FUTURE",
+    "index": 1,
+    "pos": [
+     -0.19073116034269333,
+     1.3764424324035645,
+     0.36400002241134644
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D4 | SOFT FUTURE stock 2",
+    "title": "SOFT FUTURE",
+    "index": 2,
+    "pos": [
+     -0.19073116034269333,
+     1.3764424324035645,
+     0.29600000381469727
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D4 | SOFT FUTURE stock 3",
+    "title": "SOFT FUTURE",
+    "index": 3,
+    "pos": [
+     -0.19073116034269333,
+     1.3764424324035645,
+     0.22800003737211227
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D4 | SOFT FUTURE stock 4",
+    "title": "SOFT FUTURE",
+    "index": 4,
+    "pos": [
+     -0.19073116034269333,
+     1.3764424324035645,
+     0.1600000262260437
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D4 | SOFT FUTURE stock 5",
+    "title": "SOFT FUTURE",
+    "index": 5,
+    "pos": [
+     -0.19073116034269333,
+     1.3764424324035645,
+     0.09200003743171692
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   }
+  ],
+  "D5": [
+   {
+    "name": "Portfolio D5 | DAILY OBJECT",
+    "title": "DAILY OBJECT",
+    "index": 0,
+    "pos": [
+     -0.04315131716430187,
+     1.3764424324035645,
+     0.4320000112056732
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D5 | DAILY OBJECT stock 1",
+    "title": "DAILY OBJECT",
+    "index": 1,
+    "pos": [
+     -0.04315131716430187,
+     1.3764424324035645,
+     0.36400002241134644
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D5 | DAILY OBJECT stock 2",
+    "title": "DAILY OBJECT",
+    "index": 2,
+    "pos": [
+     -0.04315131716430187,
+     1.3764424324035645,
+     0.29600000381469727
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D5 | DAILY OBJECT stock 3",
+    "title": "DAILY OBJECT",
+    "index": 3,
+    "pos": [
+     -0.04315131716430187,
+     1.3764424324035645,
+     0.22800003737211227
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D5 | DAILY OBJECT stock 4",
+    "title": "DAILY OBJECT",
+    "index": 4,
+    "pos": [
+     -0.04315131716430187,
+     1.3764424324035645,
+     0.1600000262260437
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   },
+   {
+    "name": "Portfolio D5 | DAILY OBJECT stock 5",
+    "title": "DAILY OBJECT",
+    "index": 5,
+    "pos": [
+     -0.04315131716430187,
+     1.3764424324035645,
+     0.09200003743171692
+    ],
+    "size": [
+     0.116,
+     0.145,
+     0.056
+    ]
+   }
+  ],
+  "E1": [
+   {
+    "name": "Portfolio E1 | PLAY 01",
+    "title": "PLAY 01",
+    "index": 0,
+    "pos": [
+     -0.6334721446037292,
+     1.182499647140503,
+     0.431999996304512
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   },
+   {
+    "name": "Portfolio E1 | PLAY 01 stock 1",
+    "title": "PLAY 01",
+    "index": 1,
+    "pos": [
+     -0.6334721446037292,
+     1.182499647140503,
+     0.32099999487400055
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   },
+   {
+    "name": "Portfolio E1 | PLAY 01 stock 2",
+    "title": "PLAY 01",
+    "index": 2,
+    "pos": [
+     -0.6334721446037292,
+     1.182499647140503,
+     0.20999997109174728
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   },
+   {
+    "name": "Portfolio E1 | PLAY 01 stock 3",
+    "title": "PLAY 01",
+    "index": 3,
+    "pos": [
+     -0.6334721446037292,
+     1.182499647140503,
+     0.09899996221065521
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   }
+  ],
+  "E2": [
+   {
+    "name": "Portfolio E2 | DREAM SEED",
+    "title": "DREAM SEED",
+    "index": 0,
+    "pos": [
+     -0.48589232563972473,
+     1.182499647140503,
+     0.431999996304512
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   },
+   {
+    "name": "Portfolio E2 | DREAM SEED stock 1",
+    "title": "DREAM SEED",
+    "index": 1,
+    "pos": [
+     -0.48589232563972473,
+     1.182499647140503,
+     0.32099999487400055
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   },
+   {
+    "name": "Portfolio E2 | DREAM SEED stock 2",
+    "title": "DREAM SEED",
+    "index": 2,
+    "pos": [
+     -0.48589232563972473,
+     1.182499647140503,
+     0.20999997109174728
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   },
+   {
+    "name": "Portfolio E2 | DREAM SEED stock 3",
+    "title": "DREAM SEED",
+    "index": 3,
+    "pos": [
+     -0.48589232563972473,
+     1.182499647140503,
+     0.09899996221065521
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   }
+  ],
+  "E3": [
+   {
+    "name": "Portfolio E3 | COLOR LAB",
+    "title": "COLOR LAB",
+    "index": 0,
+    "pos": [
+     -0.3383125513792038,
+     1.182499647140503,
+     0.431999996304512
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   },
+   {
+    "name": "Portfolio E3 | COLOR LAB stock 1",
+    "title": "COLOR LAB",
+    "index": 1,
+    "pos": [
+     -0.3383125513792038,
+     1.182499647140503,
+     0.32099999487400055
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   },
+   {
+    "name": "Portfolio E3 | COLOR LAB stock 2",
+    "title": "COLOR LAB",
+    "index": 2,
+    "pos": [
+     -0.3383125513792038,
+     1.182499647140503,
+     0.20999997109174728
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   },
+   {
+    "name": "Portfolio E3 | COLOR LAB stock 3",
+    "title": "COLOR LAB",
+    "index": 3,
+    "pos": [
+     -0.3383125513792038,
+     1.182499647140503,
+     0.09899996221065521
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   }
+  ],
+  "E4": [
+   {
+    "name": "Portfolio E4 | TINY PLANET",
+    "title": "TINY PLANET",
+    "index": 0,
+    "pos": [
+     -0.19073273241519928,
+     1.182499647140503,
+     0.431999996304512
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   },
+   {
+    "name": "Portfolio E4 | TINY PLANET stock 1",
+    "title": "TINY PLANET",
+    "index": 1,
+    "pos": [
+     -0.19073273241519928,
+     1.182499647140503,
+     0.32099999487400055
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   },
+   {
+    "name": "Portfolio E4 | TINY PLANET stock 2",
+    "title": "TINY PLANET",
+    "index": 2,
+    "pos": [
+     -0.19073273241519928,
+     1.182499647140503,
+     0.20999997109174728
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   },
+   {
+    "name": "Portfolio E4 | TINY PLANET stock 3",
+    "title": "TINY PLANET",
+    "index": 3,
+    "pos": [
+     -0.19073273241519928,
+     1.182499647140503,
+     0.09899996221065521
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   }
+  ],
+  "E5": [
+   {
+    "name": "Portfolio E5 | ODD SHAPE",
+    "title": "ODD SHAPE",
+    "index": 0,
+    "pos": [
+     -0.043152911588549614,
+     1.182499647140503,
+     0.431999996304512
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   },
+   {
+    "name": "Portfolio E5 | ODD SHAPE stock 1",
+    "title": "ODD SHAPE",
+    "index": 1,
+    "pos": [
+     -0.043152911588549614,
+     1.182499647140503,
+     0.32099999487400055
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   },
+   {
+    "name": "Portfolio E5 | ODD SHAPE stock 2",
+    "title": "ODD SHAPE",
+    "index": 2,
+    "pos": [
+     -0.043152911588549614,
+     1.182499647140503,
+     0.20999997109174728
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   },
+   {
+    "name": "Portfolio E5 | ODD SHAPE stock 3",
+    "title": "ODD SHAPE",
+    "index": 3,
+    "pos": [
+     -0.043152911588549614,
+     1.182499647140503,
+     0.09899996221065521
+    ],
+    "size": [
+     0.099,
+     0.096,
+     0.099
+    ]
+   }
+  ]
+ },
+ "flapAnim": {
+  "restX": 0.0,
+  "openX": -1.745329,
+  "fps": 24,
+  "openStart": 12.0,
+  "openEnd": 42.0,
+  "closeEnd": 58.0,
+  "tOpen": 0.5,
+  "tHold": 0.75,
+  "tClose": 0.6667
+ },
+ "banner": [
+  {
+   "name": "R23 scrolling 乌托邦的香蕉作品集",
+   "x": 0.16,
+   "y": -0.582,
+   "z": 1.017,
+   "travel": -0.43,
+   "keys": [
+    [
+     1.0,
+     0.16
+    ],
+    [
+     160.0,
+     -0.27
+    ]
+   ],
+   "fps": 24
+  },
+  {
+   "name": "R23 scrolling 乌托邦的香蕉作品集.001",
+   "x": 0.59,
+   "y": -0.582,
+   "z": 1.017,
+   "travel": -0.43,
+   "keys": [
+    [
+     1.0,
+     0.59
+    ],
+    [
+     160.0,
+     0.16
+    ]
+   ],
+   "fps": 24
+  }
+ ]
+}

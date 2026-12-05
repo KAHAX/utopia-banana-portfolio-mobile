@@ -1,0 +1,12 @@
+CC0 / Public Domain recordings, downloaded 2026-10-27.
+aluminum-impact.mp3: quatricise - Percussion, Improv, Aluminum Can, Crash 4
+https://freesound.org/people/quatricise/sounds/738447/
+aluminum-bounce.mp3: FOSSarts - aluminium can dropped with bounce - short - 2
+https://freesound.org/people/FOSSarts/sounds/761697/
+Playback trims onset/tail, normalizes gain and fades edges.
+
+Background music: しゃろう - ローファイ少女は今日も寝不足
+User-provided local FLAC converted to 160kbps MP3 for this portfolio. No license change or CC0 claim.
+
+Snow weather: Stars As Lights - Lights Frightened The Captain; user supplied local MP3.
+Daytime: harui - you're here; user-supplied original MP3.

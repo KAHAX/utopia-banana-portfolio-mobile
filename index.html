@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8" />
+<meta name="google" content="notranslate" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#0A090C" />
+<title>自動作品機 — 作品集</title>
+<link rel="stylesheet" href="./fonts/fonts.css" />
+<link rel="stylesheet" href="./src/style.css" />
+</head>
+<body class="island-intro">
+<canvas id="stage"></canvas>
+
+<div id="vignette"></div>
+
+<!-- 加载 -->
+<div id="boot">
+  <div class="boot-mark" id="boot-mark">自動作品機</div>
+  <div class="boot-bar" id="boot-bar"><i></i></div>
+  <div class="boot-note" id="boot-note">正在点亮街角…</div>
+  <video class="boot-cat" autoplay loop muted playsinline preload="auto" aria-hidden="true"><source src="./media/loading-cat.webm" type="video/webm"></video>
+  <button id="bootRetry" class="boot-retry hidden" type="button">重新加载</button>
+</div>
+
+<!-- 蜡笔提示层：整个站点唯一的提示语言 -->
+<div id="prompts">
+  <canvas class="prompt" id="pStart"></canvas>
+  <canvas class="prompt" id="pCoin"></canvas>
+  <canvas class="prompt" id="pWork"></canvas>
+  <canvas class="prompt" id="pLetter"></canvas>
+  <canvas class="prompt" id="pSelect"></canvas>
+  <canvas class="prompt" id="pSwitch"></canvas>
+</div>
+
+<!-- 3D 商品下方的介绍框 & 磁带上方放入按钮 -->
+<button id="heroTapeBtn" class="hidden" type="button" translate="no">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="5.5" width="18.8" height="13" rx="2"/><circle cx="8.3" cy="11.4" r="2.1"/><circle cx="15.7" cy="11.4" r="2.1"/><path d="M10.4 11.4h3.2M6.8 18.5l1.3-2.7h7.8l1.3 2.7"/></svg>
+  <span>放入磁带</span>
+</button>
+<div id="heroCard" class="hidden"></div>
+
+<!-- 顶栏 -->
+<header id="topbar">
+  <div id="brand">
+    <!-- 5 × 5 点阵：五类 × 五件，两个点被点亮 -->
+    <button id="scene-reset" type="button" aria-label="重置场景并重播开场 / Restart scene" title="重置场景 · Restart" disabled>
+    <svg id="brand-mark" class="brand-mark" width="26" height="26" viewBox="0 0 26 26" role="img" aria-label="UTOPIA BANANA">
+      <g fill="var(--ink)" opacity=".18">
+        <circle cx="8" cy="3" r="1.6" /><circle cx="13" cy="3" r="1.6" /><circle cx="18" cy="3" r="1.6" /><circle cx="23" cy="3" r="1.6" />
+        <circle cx="3" cy="8" r="1.6" /><circle cx="8" cy="8" r="1.6" /><circle cx="13" cy="8" r="1.6" /><circle cx="18" cy="8" r="1.6" /><circle cx="23" cy="8" r="1.6" />
+        <circle cx="3" cy="13" r="1.6" /><circle cx="8" cy="13" r="1.6" /><circle cx="13" cy="13" r="1.6" /><circle cx="18" cy="13" r="1.6" /><circle cx="23" cy="13" r="1.6" />
+        <circle cx="3" cy="18" r="1.6" /><circle cx="8" cy="18" r="1.6" /><circle cx="13" cy="18" r="1.6" /><circle cx="18" cy="18" r="1.6" /><circle cx="23" cy="18" r="1.6" />
+        <circle cx="3" cy="23" r="1.6" /><circle cx="8" cy="23" r="1.6" /><circle cx="13" cy="23" r="1.6" /><circle cx="18" cy="23" r="1.6" />
+      </g>
+      <g fill="var(--accent)">
+        <circle cx="3" cy="3" r="1.6" /><circle cx="23" cy="23" r="1.6" />
+      </g>
+    </svg>
+    </button>
+    <div id="brand-text">
+      <div class="brand-cn">乌托邦的香蕉</div>
+      <div class="brand-sub">UTOPIA BANANA · PORTFOLIO 2026</div>
+    </div>
+  </div>
+
+  <nav id="nav" aria-label="主导航" translate="no">
+    <button class="nav-link" type="button" data-nav="home">Home</button>
+    <button class="nav-link" type="button" data-nav="works">Works</button>
+    <button class="nav-link" type="button" data-nav="profile">Profile</button>
+  </nav>
+</header>
+
+<!-- 返回：左下角一个极简的箭头 -->
+<button id="nav-back" class="nav-back" type="button" aria-label="back" title="back" translate="no">
+  <span class="nb-arrow">←</span><span class="nb-text">back</span>
+</button>
+
+<!-- 请选择作品 -->
+<aside id="picker" class="hidden" aria-hidden="true">
+  <div class="pk-head" id="pk-head">
+    <h2 class="pk-title">作品<span class="pk-en pk-title-en">Works</span></h2>
+    <div class="pk-sub" id="pk-sub">点击选择一件作品 / PICK ONE</div>
+    <button class="pk-close" id="pk-close" type="button" data-close="picker" aria-label="关闭">×</button>
+  </div>
+
+  <div class="pk-rows" id="pk-rows">
+    <!-- 占位：JS 运行时会把这一块整体换成 5 个分类 × 5 个芯片 -->
+    <section class="pk-cat">
+      <div class="pk-cat-head"><span class="pk-cat-cn">平面网格</span><span class="pk-cat-en">Graphic Grid</span></div>
+      <div class="pk-grid">
+        <button class="pk-work" type="button">
+          <span class="pk-name-cn">城市格线</span><span class="pk-en">CITY GRID</span><span class="pk-price">¥120</span>
+        </button>
+        <button class="pk-work" type="button">
+          <span class="pk-name-cn">月相图集</span><span class="pk-en">MOON ATLAS</span><span class="pk-price">¥150</span>
+        </button>
+        <button class="pk-work" type="button">
+          <span class="pk-name-cn">植物图谱</span><span class="pk-en">BOTANICA</span><span class="pk-price">¥160</span>
+        </button>
+        <button class="pk-work" type="button">
+          <span class="pk-name-cn">色度手册</span><span class="pk-en">CHROMA</span><span class="pk-price">¥140</span>
+        </button>
+        <button class="pk-work" type="button">
+          <span class="pk-name-cn">字形标本</span><span class="pk-en">TYPE STUDY</span><span class="pk-price">¥100</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="pk-cat">
+      <div class="pk-cat-head"><span class="pk-cat-cn">影像光轨</span><span class="pk-cat-en">Motion Light</span></div>
+      <div class="pk-grid">
+        <button class="pk-work" type="button">
+          <span class="pk-name-cn">午夜回路</span><span class="pk-en">NIGHT LOOP</span><span class="pk-price">¥120</span>
+        </button>
+        <button class="pk-work" type="button">
+          <span class="pk-name-cn">定格练习</span><span class="pk-en">FRAME STUDY</span><span class="pk-price">¥150</span>
+        </button>
+        <button class="pk-work" type="button">
+          <span class="pk-name-cn">动态手记</span><span class="pk-en">MOTION NOTES</span><span class="pk-price">¥160</span>
+        </button>
+        <button class="pk-work" type="button">
+          <span class="pk-name-cn">城市切片</span><span class="pk-en">CITY CUT</span><span class="pk-price">¥140</span>
+        </button>
+        <button class="pk-work" type="button">
+          <span class="pk-name-cn">光轨残像</span><span class="pk-en">LIGHT TRACE</span><span class="pk-price">¥100</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div class="pk-foot" id="pk-foot">货道共 25 件 · 售完即止</div>
+</aside>
+
+<!-- 作品浏览 -->
+<div id="slides" class="hidden" aria-hidden="true">
+  <button class="sl-arrow" id="sl-prev" type="button" aria-label="上一件"><svg viewBox="0 0 48 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M41 19 Q26 23 8 20 M18 8 L7 20 20 31"/><path d="M40 22 Q24 24 9 21" opacity=".35" stroke-width="1"/></g></svg></button>
+  <button class="sl-arrow" id="sl-next" type="button" aria-label="下一件"><svg viewBox="0 0 48 40" aria-hidden="true"><g transform="translate(48 0) scale(-1 1)" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M41 19 Q26 23 8 20 M18 8 L7 20 20 31"/><path d="M40 22 Q24 24 9 21" opacity=".35" stroke-width="1"/></g></svg></button>
+  <button class="sl-close" id="sl-close" type="button" data-close="slides" aria-label="关闭">×</button>
+
+  <div class="sl-stage" id="sl-stage">
+    <img class="sl-img" id="sl-img" alt="作品预览" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+  </div>
+
+  <div class="sl-meta" id="sl-meta">
+    <span class="sl-title">作品标题</span>
+    <span class="sl-en">WORK TITLE</span>
+    <span class="sl-info">2026 · THREE.JS</span>
+  </div>
+
+  <div class="sl-dots" id="sl-dots">
+    <button class="sl-dot is-on" type="button" aria-label="第 1 件"></button>
+    <button class="sl-dot" type="button" aria-label="第 2 件"></button>
+    <button class="sl-dot" type="button" aria-label="第 3 件"></button>
+    <button class="sl-dot" type="button" aria-label="第 4 件"></button>
+    <button class="sl-dot" type="button" aria-label="第 5 件"></button>
+  </div>
+</div>
+
+<!-- 个人信息 -->
+<aside id="profile" class="hidden" aria-hidden="true">
+  <button class="pf-close" id="pf-close" type="button" data-close="profile" aria-label="关闭">×</button>
+  <div class="pf-head" id="pf-head">差出人 · Sender</div>
+  <h2 class="pf-name" id="pf-name">Utopia</h2>
+  <div class="pf-role" id="pf-role">视觉设计 / 三维 / 动态影像</div>
+  <div class="pf-body" id="pf-body">你好，我是 Utopia。我的工作大多发生在屏幕与街道的交界处。</div>
+  <div class="pf-foot">
+    <ul class="pf-links" id="pf-links">
+      <li><a href="#" target="_blank" rel="noopener noreferrer">EMAIL<span>utopia@banana.cc</span></a></li>
+      <li><a href="#" target="_blank" rel="noopener noreferrer">GITHUB<span>@utopia</span></a></li>
+    </ul>
+    <img class="pf-cat" id="pf-cat" src="img/cat.png" alt="乌托邦的香蕉的小猫" />
+  </div>
+</aside>
+
+<!-- 轻提示 -->
+<div id="toast" class="hidden"></div>
+
+<script>
+  /**
+   * 启动看门狗。
+   *
+   * 下面那个 module 脚本在两种情况下根本不会执行：
+   *   1. 直接双击打开 index.html（file:// 协议被 CORS 拦住）；
+   *   2. bundle 里有语法错误。
+   * 这两种情况遮罩都会永远停在"正在点亮街角…"，人只会以为页面死了。
+   * 所以这里替它说清楚发生了什么，并且留一个重试的入口。
+   */
+  (function () {
+    var note = document.querySelector('#boot .boot-note');
+    var bar = document.querySelector('#boot .boot-bar');
+    function fail(msg) {
+      if (!note) return;
+      note.textContent = msg;
+      if (bar) bar.classList.add('failed');
+      var r = document.getElementById('bootRetry');
+      if (r) r.classList.remove('hidden');
+    }
+    window.__bootFail = fail;
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.id === 'bootRetry') location.reload();
+    });
+
+    if (location.protocol === 'file:' && !window.__MODEL_URL__) {
+      fail('不能直接双击 HTML 文件打开：请用本地服务器运行，或部署到网站后再访问');
+      return;
+    }
+
+    /* 17.6MB 的模型在慢速网络上要跑一会儿，所以这条线放得很宽 */
+    setTimeout(function () {
+      var b = document.getElementById('boot');
+      if (b && !b.classList.contains('gone')) {
+        fail('加载超时：请检查网络，或确认本地服务器还在运行，然后点「重新加载」');
+      }
+    }, 60000);
+  })();
+</script>
+
+<script>window.__MOBILE_EDITION__=true;</script><script type="module" src="./src/main.js"></script>
+</body>
+</html>

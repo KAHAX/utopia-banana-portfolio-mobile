@@ -1,0 +1,21 @@
+{
+  "name": "vending-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Floating-island vending machine portfolio - toon-shaded anime night scene",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:single": "vite build --config vite.config.single.js && node tools/build-single.mjs",
+    "archive": "node tools/archive-version.mjs",
+    "preview": "vite preview --port 4173",
+    "blender": "powershell -ExecutionPolicy Bypass -File blender/build.ps1"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}

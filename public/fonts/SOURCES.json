@@ -1,0 +1,84 @@
+{
+  "provider": "Google Fonts CSS API",
+  "subset": "characters used in project source + printable ASCII",
+  "files": [
+    {
+      "url": "https://fonts.gstatic.com/s/caveat/v23/WnznHAc5bAfYB2QRah7pcpNvOx-pjSx6SII.ttf",
+      "file": "ui-00.woff2",
+      "downloadBytes": 251816,
+      "bytes": 42168
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/caveat/v23/WnznHAc5bAfYB2QRah7pcpNvOx-pjRV6SII.ttf",
+      "file": "ui-01.woff2",
+      "downloadBytes": 251256,
+      "bytes": 41968
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKxjPQ.ttf",
+      "file": "ui-02.woff2",
+      "downloadBytes": 112172,
+      "bytes": 16436
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8-qxjPQ.ttf",
+      "file": "ui-03.woff2",
+      "downloadBytes": 112204,
+      "bytes": 17004
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/longcang/v21/LYjAdGP8kkgoTec8zkRgrQ.ttf",
+      "file": "ui-04.woff2",
+      "downloadBytes": 5150664,
+      "bytes": 367164
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosanssc/v41/k3kCo84MPvpLmixcA63oeAL7Iqp5IZJF9bmaG1_FnYw.ttf",
+      "file": "ui-05.woff2",
+      "downloadBytes": 10544192,
+      "bytes": 137236
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosanssc/v41/k3kCo84MPvpLmixcA63oeAL7Iqp5IZJF9bmaG4HFnYw.ttf",
+      "file": "ui-06.woff2",
+      "downloadBytes": 10545684,
+      "bytes": 138584
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosanssc/v41/k3kCo84MPvpLmixcA63oeAL7Iqp5IZJF9bmaG9_FnYw.ttf",
+      "file": "ui-07.woff2",
+      "downloadBytes": 10540644,
+      "bytes": 141584
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosanssc/v41/k3kCo84MPvpLmixcA63oeAL7Iqp5IZJF9bmaG-3FnYw.ttf",
+      "file": "ui-08.woff2",
+      "downloadBytes": 10533840,
+      "bytes": 143388
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj7oUUsj.ttf",
+      "file": "ui-09.woff2",
+      "downloadBytes": 69360,
+      "bytes": 7604
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj7aUUsj.ttf",
+      "file": "ui-10.woff2",
+      "downloadBytes": 69416,
+      "bytes": 7628
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj42Vksj.ttf",
+      "file": "ui-11.woff2",
+      "downloadBytes": 69356,
+      "bytes": 7572
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/zhimangxing/v19/f0Xw0ey79sErYFtWQ9a2rq-g0ac.ttf",
+      "file": "ui-12.woff2",
+      "downloadBytes": 4051940,
+      "bytes": 300232
+    }
+  ]
+}

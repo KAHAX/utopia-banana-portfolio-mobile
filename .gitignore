@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+.npmrc
+.dev.vars*
+.wrangler/
+*.log
