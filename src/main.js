@@ -75,7 +75,7 @@ import { createAchievements } from './achievements.js';
 import { createWeatherToggle } from './weather-toggle.js';
 import { createMobilePerf } from './mobile-perf.js';
 import { downscaleMobileTextures, applyMobileShelfLOD, applyMobileWorldLOD } from './mobile-lod.js';
-let rainStreet, islandReveal, letterKey, streetProps, achievements, weatherToggle, mobilePerf;
+let rainStreet, islandReveal, letterKey, streetProps, achievements, weatherToggle, mobilePerf, daylightRays;
 import { localVertices, envelopeDock, productTransit } from './transit.js';
 
 /** the .blend's own object names, as measured by the exporter */
@@ -824,7 +824,7 @@ async function boot() {
     target.depthTexture = new THREE.DepthTexture(target.width, target.height, THREE.UnsignedIntType);
   }
   composer.addPass(new RenderPass(scene, camera));
-  const daylightRays = new GodRaysPass(camera);
+  daylightRays = new GodRaysPass(camera);
   composer.addPass(daylightRays);
   /* the focus: whatever is far from where we are looking softens off */
   dofPass = new ShaderPass(DofShader);
