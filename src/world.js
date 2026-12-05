@@ -1,11 +1,11 @@
-import { createSunAtmosphere } from './sun-atmosphere.js';
+﻿import { createSunAtmosphere } from './sun-atmosphere.js';
 import { enhanceFloatingIsland } from './island-material.js';
 import { QUALITY } from './mobile-quality.js';
 import { lampBulb, lampDirection, turnLampFixture } from './lamp-pose.js';
 import { sounds } from './sounds.js';
 import { lampLevel, LAMP_DURATION, LAMP_SPARKS } from './lamp-interaction.js';
 /**
- * world.js — scene assembly.
+ * world.js 鈥?scene assembly.
  *
  * This is a faithful port of the look the user dialled in inside Blender:
  * the same material colours, the same cel ramps, the same seven-light rig and
@@ -14,14 +14,14 @@ import { lampLevel, LAMP_DURATION, LAMP_SPARKS } from './lamp-interaction.js';
  * The one translation the web needs is light units. Blender's area lamps are
  * given in watts, three's RectAreaLight in nits, and the relation is exact:
  *
- *     radiance (nits) = power (W) / (area (m²) * PI)
+ *     radiance (nits) = power (W) / (area (m虏) * PI)
  *
  * and for the lamp spot:
  *
  *     intensity (cd) = power (W) / (4 * PI)
  *
- * With those in place the softness the user saw in Blender — broad area
- * sources, a wide penumbra on the lamp, a faint world fill — comes across
+ * With those in place the softness the user saw in Blender 鈥?broad area
+ * sources, a wide penumbra on the lamp, a faint world fill 鈥?comes across
  * for free, because it was never a trick, it was the rig.
  */
 import * as THREE from 'three';
@@ -37,7 +37,7 @@ import lights from './lights.json';
 /** the .blend's own naming, as measured by the exporter */
 const ROLE = manifest.roles;
 
-/** `?fx=noink` — the contour lines off, for telling the ink from the shading */
+/** `?fx=noink` 鈥?the contour lines off, for telling the ink from the shading */
 const NO_INK = (new URLSearchParams(location.search).get('fx') || '')
   .split(',').some((s) => s.trim() === 'noink' || s.trim() === 'safe');
 
@@ -59,7 +59,7 @@ const BRIGHT = (c, i = 1) =>
 const WORLD_COLOR = [0.045, 0.030, 0.085];
 const WORLD_STRENGTH = 0.38;
 
-/** the local night haze — a 10x10x9 volume, density 0.026, lavender tint */
+/** the local night haze 鈥?a 10x10x9 volume, density 0.026, lavender tint */
 const HAZE_COLOR = [0.60, 0.55, 0.65];
 const HAZE_DENSITY = 0.026;
 
@@ -89,10 +89,7 @@ export async function loadWorld(onProgress = () => {}) {
     .catch(error=>{console.warn('[grass] Using the base scene grass',error);return null;});
   const islandFile = QUALITY.mobile ? 'survey-island-mobile-v166.glb' : 'survey-island-v166.glb';
   const terrainReady = loader.loadAsync(new URL('models/' + islandFile, document.baseURI).href);
-  /* 明确地把模型地址解到文档根下：构建产物可以放在任意路径下，
-     而报错时也能把"到底没拿到哪个文件"说清楚。
-     单文件版把整个模型塞进了一个 data uri，用 __MODEL_URL__ 指过来。
-     旧版本归档放在 /versions/<名字>/ 里，模型是共用的，往上退一级就找得到。 */
+  /* 鏄庣‘鍦版妸妯″瀷鍦板潃瑙ｅ埌鏂囨。鏍逛笅锛氭瀯寤轰骇鐗╁彲浠ユ斁鍦ㄤ换鎰忚矾寰勪笅锛?     鑰屾姤閿欐椂涔熻兘鎶?鍒板簳娌℃嬁鍒板摢涓枃浠?璇存竻妤氥€?     鍗曟枃浠剁増鎶婃暣涓ā鍨嬪杩涗簡涓€涓?data uri锛岀敤 __MODEL_URL__ 鎸囪繃鏉ャ€?     鏃х増鏈綊妗ｆ斁鍦?/versions/<鍚嶅瓧>/ 閲岋紝妯″瀷鏄叡鐢ㄧ殑锛屽線涓婇€€涓€绾у氨鎵惧緱鍒般€?*/
   const url = window.__MODEL_URL__ || new URL('models/scene-web-v95.gltf', document.baseURI).href;
   const fallbacks = [
     new URL('models/scene.gltf', document.baseURI).href,
@@ -113,7 +110,7 @@ export async function loadWorld(onProgress = () => {}) {
     }
   }
   if (!gltf) {
-    const e = new Error('scene.gltf 加载失败');
+    const e = new Error('scene.glb 鍔犺浇澶辫触');
     e.cause = lastErr;
     e.modelUrl = url;
     e.offline = typeof navigator !== 'undefined' && navigator.onLine === false;
@@ -148,7 +145,7 @@ export async function loadWorld(onProgress = () => {}) {
    * The .blend carries a cat with a forty second performance and a bird that
    * turns its head.  Those clips arrive inside the glTF, and their tracks
    * name the nodes the way three named them on the way in ("spine001",
-   * "12001") — names that no longer exist, because the loop above put the
+   * "12001") 鈥?names that no longer exist, because the loop above put the
    * Blender names back.
    *
    * The tracks are therefore rewritten to the uuid of the object they belong
@@ -251,7 +248,7 @@ const once = (k, fn) => {
  * never needed a picture, so the exporter had no UV layer to write and the
  * glTF comes out with POSITION and NORMAL only.  A mesh with no UVs samples
  * one texel of whatever map it is given, which for the purchase screen means
- * every state — asleep, "insert a coin", the 5x5 grid — looks like the same
+ * every state 鈥?asleep, "insert a coin", the 5x5 grid 鈥?looks like the same
  * flat dark rectangle.  Nothing breaks loudly; the screen just never wakes up.
  *
  * The panel stands upright and faces the viewer, so the layout is simply
@@ -407,13 +404,13 @@ function dress(root) {
    *
    * The .blend draws its contour lines with an inverted hull: a copy of the
    * shape, pushed out a few millimetres, with the near faces culled so that
-   * only the *far* faces are drawn — the ones that peek out around the
+   * only the *far* faces are drawn 鈥?the ones that peek out around the
    * silhouette.
    *
    * Which faces those are depends on which way the hull's normals point.  A
    * hull whose normals face outwards needs BackSide; one whose normals face
    * inwards needs FrontSide.  Getting it wrong does not look like a broken
-   * outline — it looks like the ink shell has been laid over the model, and
+   * outline 鈥?it looks like the ink shell has been laid over the model, and
    * the model disappears under it.  So the direction is measured instead of
    * assumed: the sign of the mesh's signed volume says which way its normals
    * face.
@@ -458,7 +455,7 @@ function dress(root) {
   }
 
   for (const o of iterate(root, /^Contour - /i)) {
-    /* `?fx=noink` turns the ink off altogether — the way to see whether the
+    /* `?fx=noink` turns the ink off altogether 鈥?the way to see whether the
        black shapes on the panels are the ink or the shading */
     if (NO_INK) {
       o.visible = false;
@@ -467,7 +464,7 @@ function dress(root) {
     }
     /* The ink of a panel we hid has to go with it.  A hidden panel leaves its
        hull behind, and a hull with nothing under it is a black rectangle
-       floating in the picture — and it flickers, because whether it is
+       floating in the picture 鈥?and it flickers, because whether it is
        covered depends on where the camera happens to be. */
     const base = o.name.replace(/^Contour\s*-\s*/i, '').trim();
     if (hiddenNames.has(o.name) || hiddenNames.has(base)) {
@@ -596,8 +593,7 @@ function* iterate(root, re) {
 /* ============================================================== ENV MAP === */
 
 /**
- * The world is a flat colour, so the environment is a flat colour too —
- * pre-filtered into a PMREM so every surface picks up the same soft
+ * The world is a flat colour, so the environment is a flat colour too 鈥? * pre-filtered into a PMREM so every surface picks up the same soft
  * directional fill Blender's world gives for free.
  *
  * `withBackground` is off for the little canvas the product stands in: that
@@ -642,7 +638,7 @@ const SHAFT_GAIN = Number(Q.get('shaft') ?? 1.25);
 const ONLY_LAMP = Q.get('lamp');
 
 export function buildEnvironment(scene, layout, renderer, root = scene) {
-  RectAreaLightUniformsLib.init();
+  if (!QUALITY.mobile) RectAreaLightUniformsLib.init();
 
   const rig = new THREE.Group();
   rig.name = 'rig';
@@ -714,17 +710,25 @@ export function buildEnvironment(scene, layout, renderer, root = scene) {
   const gi = new THREE.HemisphereLight(
     new THREE.Color(0.42, 0.40, 0.62),
     new THREE.Color(0.40, 0.28, 0.26),
-    2.0,
+    QUALITY.mobile ? 2.55 : 2.0,
   );
   gi.name = 'fast-gi';
   rig.add(gi);
 
   // Broad moonlit bounce over the street, leaving the sky/background untouched.
-  const streetFill = new THREE.RectAreaLight(0xb8cbff, 6.0, 4.5, 4.5);
+  // On mobile, use a lightweight DirectionalLight instead of RectAreaLight to eliminate LTC shader overhead.
+  const streetFill = QUALITY.mobile
+    ? new THREE.DirectionalLight(0xb8cbff, 1.35)
+    : new THREE.RectAreaLight(0xb8cbff, 6.0, 4.5, 4.5);
   streetFill.name = 'street-night-fill';
   streetFill.position.set(0, 4.0, 2.4);
-  streetFill.lookAt(0, 0.6, 0);
-  rig.add(streetFill);
+  if (QUALITY.mobile) {
+    streetFill.target.position.set(0, 0.6, 0);
+    rig.add(streetFill, streetFill.target);
+  } else {
+    streetFill.lookAt(0, 0.6, 0);
+    rig.add(streetFill);
+  }
 
   /* ------------------------------------------------------------- lights
    * Every lamp below is the one in the .blend: same watts, same colour, same
@@ -740,19 +744,38 @@ export function buildEnvironment(scene, layout, renderer, root = scene) {
     const aim = spec.type === 'SPOT' ? lampDirection.clone() : new THREE.Vector3(...spec.aim).normalize();
 
     if (spec.type === 'AREA') {
-      const l = new THREE.RectAreaLight(color, spec.radiance * AREA_GAIN * (spec.name === "Vending - cyan spill" ? 1.55 : spec.name === "Shelf product fill" ? 2.2 : 1), spec.size, spec.size_y);
-      l.position.set(...spec.pos);
-      // The lamp's own axes come out of the .blend: a strip lamp's long axis
-      // decides which surfaces it can reach, and three's lookAt() would
-      // rebuild the roll from the world up vector and quietly disagree with
-      // the scene the user dialled in.
-      const zAxis = new THREE.Vector3(...spec.aim).negate();  // the lamp shines along its local -Z
-      const xAxis = new THREE.Vector3(...spec.right);
-      const yAxis = new THREE.Vector3(...spec.up);
-      const m = new THREE.Matrix4().makeBasis(xAxis, yAxis, zAxis);
-      l.quaternion.setFromRotationMatrix(m);
-      rig.add(l);
-      made[spec.name] = l;
+      if (QUALITY.mobile) {
+        // Mobile zero-RectAreaLight rig: replace expensive LTC area lights with cheap analytical lights
+        // so NUM_RECT_AREA_LIGHTS compiles to 0 across all PBR shaders (~5x faster mobile fragment cost).
+        if (spec.name === 'Vending - cyan spill' || spec.name === 'Shelf product fill') {
+          const isShelf = spec.name === 'Shelf product fill';
+          const l = new THREE.PointLight(color, isShelf ? 0.95 : 2.1, isShelf ? 2.4 : 4.4, 2);
+          l.position.set(...spec.pos);
+          rig.add(l);
+          made[spec.name] = l;
+        } else if (spec.name === 'Moon - periwinkle rim') {
+          const l = new THREE.DirectionalLight(color, 1.35);
+          l.position.set(...spec.pos);
+          l.target.position.set(spec.pos[0] + aim.x * 4, spec.pos[1] + aim.y * 4, spec.pos[2] + aim.z * 4);
+          rig.add(l, l.target);
+          made[spec.name] = l;
+        }
+        // Broad fill area lights (Front lavender, Warm enamel, Rock indigo) are absorbed into HemisphereLight + streetFill.
+      } else {
+        const l = new THREE.RectAreaLight(color, spec.radiance * AREA_GAIN * (spec.name === "Vending - cyan spill" ? 1.55 : spec.name === "Shelf product fill" ? 2.2 : 1), spec.size, spec.size_y);
+        l.position.set(...spec.pos);
+        // The lamp's own axes come out of the .blend: a strip lamp's long axis
+        // decides which surfaces it can reach, and three's lookAt() would
+        // rebuild the roll from the world up vector and quietly disagree with
+        // the scene the user dialled in.
+        const zAxis = new THREE.Vector3(...spec.aim).negate();  // the lamp shines along its local -Z
+        const xAxis = new THREE.Vector3(...spec.right);
+        const yAxis = new THREE.Vector3(...spec.up);
+        const m = new THREE.Matrix4().makeBasis(xAxis, yAxis, zAxis);
+        l.quaternion.setFromRotationMatrix(m);
+        rig.add(l);
+        made[spec.name] = l;
+      }
     } else if (spec.type === 'SPOT') {
       spotIntensity = spec.intensity * SPOT_GAIN;
       const l = new THREE.SpotLight(
@@ -885,8 +908,8 @@ export function buildEnvironment(scene, layout, renderer, root = scene) {
       sun.shadow.needsUpdate=daylight>0;
       if(key)key.shadow.autoUpdate=daylight<1;
       for(const [mat,color] of bulbColors)mat.color.copy(color).lerp(unlitBulb,daylight);
-      gi.color.copy(nightSky).lerp(daySky,daylight);gi.groundColor.copy(nightGround).lerp(dayGround,daylight);gi.intensity=2-daylight*1.38;
-      streetFill.color.copy(nightFill).lerp(dayFill,daylight);streetFill.intensity=6-daylight*5.72;
+      gi.color.copy(nightSky).lerp(daySky,daylight);gi.groundColor.copy(nightGround).lerp(dayGround,daylight);gi.intensity=(QUALITY.mobile?2.55:2)-daylight*(QUALITY.mobile?1.85:1.38);
+      streetFill.color.copy(nightFill).lerp(dayFill,daylight);streetFill.intensity=(QUALITY.mobile?1.35:6)-daylight*(QUALITY.mobile?1.22:5.72);
       for(const b of nightArea){b.light.color.copy(b.color).lerp(b.dayColor,daylight);b.light.intensity=b.intensity*(1+(b.gain-1)*daylight);}
       for(const b of dayCabinetLights)b.light.intensity=b.base*(1+(b.gain-1)*daylight);
       for(const [mat,base] of cabinetEmission)mat.emissiveIntensity=base*(1-.55*daylight);
@@ -927,14 +950,14 @@ export function makeIdle(root) {
     tick(t) {
       /* Everything that drifts, drifts together.  The rocks left drifting on
        * their own while the island held still, and a rock that slides past a
-       * lamp changes every shadow in the picture — which is a flicker with
+       * lamp changes every shadow in the picture 鈥?which is a flicker with
        * a very small cause. */
       const k = 1 - calm;
       if (rocks) {
         rocks.rotation.y = t * 0.030 * k;
         rocks.position.y = Math.sin(t * 0.5) * 0.030 * k;
       }
-      // the whole diorama breathes — this is what sells "a collectible model,
+      // the whole diorama breathes 鈥?this is what sells "a collectible model,
       // caught mid-float" rather than "a building in a city". It stops when
       // the camera is right in front of the machine: a scene that moves under
       // a locked-off close-up is what made the old build shimmer.

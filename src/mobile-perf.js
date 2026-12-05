@@ -2,9 +2,9 @@
 // Adjusts render resolution, bloom, god-rays, and shadows cleanly while keeping every frame sharp.
 
 const LEVELS = [
-  { id: 0, label: 'HD',   cn: '高清', scale: 0.85, bloom: true,  godRays: true,  shadows: true,  reflections: true },
-  { id: 1, label: 'FAST', cn: '流畅', scale: 0.72, bloom: false, godRays: true,  shadows: true,  reflections: false },
-  { id: 2, label: 'LITE', cn: '极速', scale: 0.62, bloom: false, godRays: false, shadows: false, reflections: false },
+  { id: 0, label: 'HD',   cn: '高清', scale: 0.90, bloom: true,  godRays: true,  shadows: true,  reflections: true },
+  { id: 1, label: 'FAST', cn: '流畅', scale: 0.85, bloom: false, godRays: false, shadows: true,  reflections: false },
+  { id: 2, label: 'LITE', cn: '极速', scale: 0.72, bloom: false, godRays: false, shadows: false, reflections: false },
 ];
 
 const MODES = [
@@ -36,8 +36,8 @@ export function createMobilePerf({ gl, onChange, onActivity = () => {} }) {
   const params = new URLSearchParams(location.search);
   const urlMode = params.get('perf');
   let modeIndex = urlMode === 'fast' ? 2 : urlMode === 'lite' ? 3 : urlMode === 'hd' ? 1 : 0;
-  // Mid/low phones start directly in FAST (crisp HD without 11-pass bloom) for instant smooth feel.
-  let autoLevel = hw.tier === 2 ? 0 : 1;
+  // Start all mobile devices directly in FAST (zero-composer direct-to-screen HD) for instant smooth performance.
+  let autoLevel = 1;
   let activeLevel = MODES[modeIndex].level ?? autoLevel;
 
   let avgMs = 24;

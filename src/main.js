@@ -801,7 +801,7 @@ async function boot() {
    * flickering shadow reads as the whole picture going black for a frame,
    * which is exactly what it used to do.  PCF is duller and completely steady.
    */
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = QUALITY.mobile ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
 
   scene = new THREE.Scene();
@@ -887,7 +887,7 @@ async function boot() {
   if (QUALITY.mobile) {
     applyMobileShelfLOD(S.products, 0);
     applyMobileWorldLOD(world);
-    downscaleMobileTextures(world, { maxAlbedo: 1024, maxAux: 512 });
+    downscaleMobileTextures(world, { maxAlbedo: 768, maxAux: 256 });
   }
 
   setBar(0.88);
@@ -900,7 +900,7 @@ async function boot() {
   },onChange:value=>{
     env.setDaylight(value);
     daylightRays.daylight = value;
-    daylightRays.enabled = value > .001 && !FLAT;
+    daylightRays.enabled = value > .001 && !FLAT && (!mobilePerf || mobilePerf.level.godRays);
     document.documentElement.style.setProperty('--daylight',String(value));
     prompts.setDaylight(value);
     filmGradePass.uniforms.uDay.value=value;
@@ -951,7 +951,11 @@ async function boot() {
   buildPickerRows();
   /* every lamp has to be able to light the letter when it is drawn on its own */
   enableLetterLayer();
-  letterKey=new THREE.RectAreaLight(0xffedda,0,.65,.65);letterKey.layers.set(LETTER_LAYER);scene.add(letterKey);
+  letterKey = QUALITY.mobile
+    ? new THREE.PointLight(0xffedda, 0, 3.0, 2)
+    : new THREE.RectAreaLight(0xffedda, 0, .65, .65);
+  letterKey.layers.set(LETTER_LAYER);
+  scene.add(letterKey);
   collection=createCollection({music:radioMusic,onActivity:()=>guigui?.playerActivity(),
     makeModel:work=>{const slot=S.products.slots.get(work.code);return slot?createHero(work,work.code,slot):null;},
     onUse:(work,rect)=>{showcaseFromCollection(work,rect);}
@@ -969,12 +973,22 @@ async function boot() {
         if (filmGradePass) filmGradePass.uniforms.uPixelSize.value = 0;
         if (smaaPass) smaaPass.enabled = false;
         if (bloomPass) bloomPass.enabled = !fxOff('nobloom') && cfg.bloom;
-        if (daylightRays) daylightRays.enabled = cfg.godRays;
+        if (daylightRays) daylightRays.enabled = cfg.godRays && (dayNight?.value ?? 0) > 0.001 && !FLAT;
         renderer.shadowMap.enabled = cfg.shadows;
         if (cfg.shadows) shadowsDirty = true;
         rainStreet?.setReflectionsEnabled?.(cfg.reflections);
         $('#stage')?.classList.remove('is-pixelated');
       },
+    });
+  }
+  if (QUALITY.mobile) {
+    window.__mobileDiag = () => ({
+      calls: renderer?.info?.render?.calls ?? -1,
+      triangles: renderer?.info?.render?.triangles ?? -1,
+      programs: renderer?.info?.programs?.length ?? -1,
+      direct: !bloomPass?.enabled && !dofPass?.enabled && !daylightRays?.enabled,
+      level: mobilePerf?.level?.label ?? '-',
+      pixelRatio: renderer?.getPixelRatio?.() ?? 0,
     });
   }
   const robotAdapter=createGuiguiSceneAdapter({world,streetLife,radioMusic,env,layout,lampAvailable:()=>dayNight.lampAvailable,
@@ -2441,13 +2455,17 @@ function showcaseAnchor() {
 let sharedHeroRig = null;
 function makeHeroRig() {
   if (sharedHeroRig) return sharedHeroRig;
-  const key = new THREE.RectAreaLight(new THREE.Color(1.0, 0.93, 0.84), 0, 0.80, 0.80);
-  const rim = new THREE.RectAreaLight(new THREE.Color(0.42, 0.52, 1.0), 0, 0.65, 0.65);
+  const key = QUALITY.mobile
+    ? new THREE.PointLight(new THREE.Color(1.0, 0.93, 0.84), 0, 4.0, 2)
+    : new THREE.RectAreaLight(new THREE.Color(1.0, 0.93, 0.84), 0, 0.80, 0.80);
+  const rim = QUALITY.mobile
+    ? new THREE.PointLight(new THREE.Color(0.42, 0.52, 1.0), 0, 4.0, 2)
+    : new THREE.RectAreaLight(new THREE.Color(0.42, 0.52, 1.0), 0, 0.65, 0.65);
   const halo = buildLampGlow([0, 0, 0], 0.62, [0.46, 0.60, 1.0], 0);
 
   // Product softboxes belong only to its own layer, never to the street.
   // This keeps the vending machine lighting stable when the product leaves.
-  const rig = { key, rim, halo, keyI: 22, rimI: 16 };
+  const rig = { key, rim, halo, keyI: QUALITY.mobile ? 2.6 : 22, rimI: QUALITY.mobile ? 1.8 : 16 };
   if (heroLayer) {
     /* the same two lights, for the little canvas the product stands in:
        without them it would be a black slab over the deck.  The soft glow
@@ -4018,9 +4036,9 @@ function frame() {
   }
   letterPass.enabled = letterUp;
   if(letterKey && S.envelope){
-    letterKey.intensity=THREE.MathUtils.damp(letterKey.intensity,S.mode==='profile'?9:0,3.5,dt);
+    letterKey.intensity=THREE.MathUtils.damp(letterKey.intensity,S.mode==='profile'?(QUALITY.mobile?2.4:9):0,3.5,dt);
     letterKey.position.copy(camera.position).addScaledVector(_v5.set(1,.6,0).applyQuaternion(camera.quaternion),.22);
-    letterKey.lookAt(S.envelope.position);
+    if (letterKey.isRectAreaLight) letterKey.lookAt(S.envelope.position);
   }
   /* and so does every chalk note: they are instructions, and an instruction
      has to be readable */
@@ -4104,7 +4122,30 @@ function frame() {
   adaptQuality(raw * 1000);
 
   const drawStart = diag?.state.enabled ? performance.now() : 0;
-  composer.render();
+  // Mobile direct-to-screen fast path: bypasses 4-pass RGBA16F EffectComposer ping-pong when bloom/dof/godrays are off.
+  const directMobile = QUALITY.mobile && !bloomPass.enabled && !dofPass.enabled && !daylightRays.enabled;
+  if (directMobile) {
+    renderer.setRenderTarget(null);
+    renderer.autoClear = true;
+    renderer.render(scene, camera);
+    if (letterPass.enabled) {
+      renderer.autoClear = false;
+      renderer.clearDepth();
+      const prevMask = camera.layers.mask;
+      camera.layers.set(LETTER_LAYER);
+      renderer.render(scene, camera);
+      camera.layers.mask = prevMask;
+      renderer.autoClear = true;
+    }
+    if (notePass.enabled) {
+      renderer.autoClear = false;
+      renderer.clearDepth();
+      renderer.render(prompts.scene, camera);
+      renderer.autoClear = true;
+    }
+  } else {
+    composer.render();
+  }
   if (drawStart && performance.now() - drawStart > 100) {
     diag.note(`SLOW_RENDER mode=${S.mode} ms=${(performance.now() - drawStart).toFixed(1)} programs=${renderer.info.programs.length}`);
   }

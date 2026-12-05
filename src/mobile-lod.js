@@ -3,7 +3,8 @@ import * as THREE from 'three';
 // Mobile 3D LOD & Texture Downscaler:
 // Cuts mobile draw calls by ~85% (3,600+ -> ~300) and VRAM by ~70% while keeping crisp HD visuals.
 
-const MICRO_DETAIL_RE = /spindle|screw|fine|serial|pin|rivet|seam|tooth|teeth|inner|backplate/i;
+const MICRO_DETAIL_RE = /spindle|screw|fine|serial|pin|rivet|seam|tooth|teeth|inner|backplate|pull tab|rolled metal|head aperture|spine title|portfolio code|reel|hub|bolt|washer|emboss|groove|rib/i;
+const WORLD_MICRO_RE = /^R25 (side|lower) (serial|mark|makers)|^RearVent|^MailRivet|^V5 paving joint/i;
 const ALBEDO_KEYS = ['map', 'emissiveMap'];
 const AUX_KEYS = ['normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'bumpMap'];
 
@@ -104,7 +105,7 @@ export function applyMobileWorldLOD(world) {
 
   world.traverse((o) => {
     if (!o.isMesh) return;
-    if (/^R25 side serial/i.test(o.name || '')) {
+    if (WORLD_MICRO_RE.test(o.name || '')) {
       o.visible = false;
       culledWorld++;
       return;
