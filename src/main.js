@@ -671,11 +671,14 @@ function screenToWorld(sx, sy, dist, out = new THREE.Vector3(), camObj = camera)
  */
 function letterAnchor(out) {
   const w = window.innerWidth, h = window.innerHeight;
-  /* the profile is a strip along the bottom on a tablet: the letter goes to
-     the middle of the picture, and to the middle of the space above the
-     strip, so that the whole of it is out in the open */
-  if (w <= TABLET_W) {
-    return screenToWorld(w * 0.5, h * LETTER_ANCHOR_Y_TAB, LETTER_DIST_CLOSE_TAB, out);
+  /* Portrait or narrow viewports (including 3:4 desktop windows): dock #profile at the bottom
+     and showcase the 3D envelope prominently in the upper-center with zero overlap. */
+  if (w <= TABLET_W || h > w * 1.02) {
+    const halfTan = Math.tan((camera.fov * Math.PI) / 360);
+    const aspect = Math.max(w / Math.max(h, 1), 0.42);
+    const fitDist = (LETTER_HALF_W * 2.45) / (2 * halfTan * aspect);
+    const dist = clamp(Math.max(LETTER_DIST_CLOSE_TAB, fitDist), 0.62, 0.96);
+    return screenToWorld(w * 0.5, h * 0.34, dist, out);
   }
   const viewH = 2 * Math.tan((camera.fov * Math.PI) / 360) * LETTER_DIST_CLOSE;
   /* half the letter's width, in pixels */

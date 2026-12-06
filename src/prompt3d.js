@@ -192,11 +192,12 @@ export function createPrompts(renderer) {
     const viewH = 2 * Math.tan((camera.fov * Math.PI) / 360) * dist;
     const viewW = viewH * (window.innerWidth / window.innerHeight);
 
-    /* A narrow window gets a smaller note and a smaller nudge: the offsets
-       were measured on a wide screen, and at 500 pixels wide the same 195
-       pixels would push the note clean off the edge. */
-    const k = Math.max(0.65, Math.min(1, window.innerWidth / 1859));
-    const worldH = viewH * (((opts.size || 190) * k) / window.innerHeight);
+    /* Keep chalk prompts legible in tall portrait windows (e.g. 3:4) while
+       gently scaling horizontal nudges so notes never clip off narrow edges. */
+    const refDim = Math.max(window.innerWidth, window.innerHeight * 0.78);
+    const sizeK = Math.max(0.84, Math.min(1.06, refDim / 1440));
+    const nudgeK = Math.max(0.56, Math.min(1, window.innerWidth / 1600));
+    const worldH = viewH * (((opts.size || 190) * sizeK) / window.innerHeight);
     const worldW = worldH * (ASPECT[mesh.userData.prompt] || 1);
     mesh.scale.set(worldW, worldH, 1);
 
@@ -204,17 +205,18 @@ export function createPrompts(renderer) {
     const halfW = (worldW / viewW) * window.innerWidth * 0.5;
     const halfH = (worldH / viewH) * window.innerHeight * 0.5;
     const pad = 16;
-    const px = clamp(ax + (opts.dx || 0) * k, pad + halfW, window.innerWidth - pad - halfW);
-    const py = clamp(ay + (opts.dy || 0) * k, pad + halfH, window.innerHeight - pad - halfH);
+    const px = clamp(ax + (opts.dx || 0) * nudgeK, pad + halfW, window.innerWidth - pad - halfW);
+    const py = clamp(ay + (opts.dy || 0) * nudgeK, pad + halfH, window.innerHeight - pad - halfH);
 
     const ox = ((px - window.innerWidth / 2) / window.innerWidth) * viewW;
     const oy = -((py - window.innerHeight / 2) / window.innerHeight) * viewH;
 
-    camera.getWorldDirection(_dir);
-    _right.crossVectors(_dir, camera.up).normalize();
+    const placeCam = anchorCam || camera;
+    placeCam.getWorldDirection(_dir);
+    _right.crossVectors(_dir, placeCam.up).normalize();
     _up.crossVectors(_right, _dir).normalize();
 
-    _pos.copy(camera.position)
+    _pos.copy(placeCam.position)
       .addScaledVector(_dir, dist)
       .addScaledVector(_right, ox)
       .addScaledVector(_up, oy);
@@ -224,7 +226,7 @@ export function createPrompts(renderer) {
     const sway = Math.sin(elapsed * 1.15) * 0.006;
     _pos.addScaledVector(_up, sway);
     mesh.position.copy(_pos);
-    mesh.lookAt(camera.position);
+    mesh.lookAt(placeCam.position);
     mesh.rotateZ(opts.tilt ?? -.10);
     mesh.rotateY(opts.yaw ?? -.48);
     mesh.rotateX(-.13);

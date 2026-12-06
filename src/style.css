@@ -228,15 +228,17 @@ html, body {
   right: 34px;
   transform: translateY(-50%);
   z-index: 10;
-  width: 336px;
+  width: 348px;
   max-height: 78vh;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  padding: 22px 18px 16px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 0;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, .62), 0 2px 10px rgba(0, 0, 0, .5);
+  padding: 22px 20px 16px;
+  background: rgba(11, 15, 26, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .pk-head {
@@ -273,26 +275,27 @@ html, body {
 }
 .pk-close {
   position: absolute;
-  top: -3px;
+  top: -2px;
   right: 0;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
   appearance: none;
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
   color: var(--ink-dim);
   font-family: var(--font);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1;
   cursor: pointer;
-  transition: color .16s ease, border-color .16s ease;
+  transition: color .16s ease, border-color .16s ease, background .16s ease;
 }
 .pk-close:hover {
   color: var(--accent);
   border-color: var(--accent);
+  background: rgba(226, 78, 43, 0.12);
 }
 
 .pk-rows {
@@ -343,14 +346,15 @@ html, body {
   display: grid;
   align-content: start;
   gap: 4px;
-  padding: 8px 5px 9px;
+  padding: 9px 7px 10px;
   appearance: none;
-  background: rgba(237, 231, 220, .02);
-  border: 1px solid var(--line);
-  border-radius: 0;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 10px;
   text-align: left;
   cursor: pointer;
   font-family: var(--font);
+  overflow: hidden;
   transition: transform .16s ease, border-color .16s ease, color .16s ease, background .16s ease;
 }
 /* hover：左边一道 2px 朱红竖条 */
@@ -360,7 +364,7 @@ html, body {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 2px;
+  width: 2.5px;
   background: var(--accent);
   opacity: 0;
   transition: opacity .16s ease;
@@ -402,7 +406,7 @@ html, body {
   font-weight: 500;
   font-size: 11px;
   letter-spacing: .06em;
-  color: var(--ink-dim);
+  color: #f3cc95;
 }
 .pk-foot {
   padding-top: 13px;
@@ -600,36 +604,40 @@ html, body {
   right: 34px;
   transform: translateY(-50%);
   z-index: 10;
-  width: 352px;
+  width: 356px;
   max-height: 86vh;
   overflow-y: auto;
-  padding: 26px 22px 22px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 0;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, .62), 0 2px 10px rgba(0, 0, 0, .5);
+  padding: 26px 24px 22px;
+  background: rgba(11, 15, 26, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 .pf-close {
   position: absolute;
   top: 18px;
   right: 18px;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
   appearance: none;
-  background: none;
-  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
   color: var(--ink-dim);
   font-family: var(--font);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1;
   cursor: pointer;
-  transition: color .16s ease, border-color .16s ease;
+  transition: color .16s ease, border-color .16s ease, background .16s ease;
 }
 .pf-close:hover {
   color: var(--accent);
   border-color: var(--accent);
+  background: rgba(226, 78, 43, 0.12);
 }
 .pf-head {
   padding-bottom: 14px;
@@ -931,7 +939,43 @@ html.fx-off #profile,
 html.fx-off #toast,
 html.fx-off #heroCard { background: transparent; }
 
-/* ------------------------------------------------------------------ 小屏 */
+/* ------------------------------------------------------------------ 小屏 / 竖屏（如 3:4） */
+@media (max-width: 900px), (max-aspect-ratio: 98/100) {
+  /* 竖屏或窄屏下，个人信息收成底部磨砂圆角卡片，把上方大半留给 3D 信封 */
+  #profile {
+    top: auto;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    transform: none;
+    max-height: 36vh;
+    padding: 18px 24px calc(16px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto;
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 20px;
+    row-gap: 3px;
+    align-content: start;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -16px 48px rgba(0, 0, 0, .66), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .pf-head { grid-column: 1 / -1; grid-row: 1; padding-bottom: 8px; }
+  .pf-name { grid-column: 1; grid-row: 2; margin: 6px 0 3px; font-size: 22px; letter-spacing: .06em; }
+  .pf-role { grid-column: 1; grid-row: 3; font-size: 10.5px; letter-spacing: .12em; }
+  .pf-body { grid-column: 2; grid-row: 2 / span 3; margin: 6px 0 0; font-size: 12.5px; line-height: 1.8; }
+  .pf-foot { grid-column: 3; grid-row: 2 / span 3; gap: 10px; }
+  .pf-cat { height: 78px; }
+  .pf-links a { padding: 6px 0; font-size: 10px; letter-spacing: .14em; }
+  .pf-links a span { font-size: 9px; }
+
+  /* 个人信息的带子盖住左下角：返回键让到带子上面去 */
+  body:has(#profile:not(.hidden)) .nav-back { bottom: calc(36vh + 12px); }
+}
+
 @media (max-width: 900px) {
   /* 选品面板留在右边，只是窄一点：平板竖着的时候，
      把它压到画面底下会把整条街都盖住 */
@@ -945,9 +989,7 @@ html.fx-off #heroCard { background: transparent; }
     transform: translateY(-50%);
     max-height: 70vh;
     padding: 18px 14px 12px;
-    border-right: 0;
-    border-bottom: 0;
-    border-left: 0;
+    border-radius: 16px;
   }
   /* 三列就好：五列挤在这么窄的面板里，字会被切掉 */
   .pk-cat { grid-template-columns: repeat(3, 1fr); }
@@ -956,39 +998,6 @@ html.fx-off #heroCard { background: transparent; }
   .pk-en { font-size: 8px; letter-spacing: .12em; }
   .pk-price { font-size: 10.5px; }
   .pk-title { font-size: 20px; }
-
-  /* 个人信息收成一条横着的带子，只占三分之一的高度：
-     上面留给信封，整封信要露出来 */
-  #profile {
-    top: auto;
-    bottom: 0;
-    right: 0;
-    left: 0;
-    width: 100%;
-    transform: none;
-    max-height: 33vh;
-    padding: 13px 20px 12px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto;
-    grid-template-rows: auto auto auto 1fr;
-    column-gap: 20px;
-    row-gap: 2px;
-    align-content: start;
-    border-right: 0;
-    border-bottom: 0;
-    border-left: 0;
-  }
-  .pf-head { grid-column: 1 / -1; grid-row: 1; padding-bottom: 7px; }
-  .pf-name { grid-column: 1; grid-row: 2; margin: 5px 0 3px; font-size: 21px; letter-spacing: .06em; }
-  .pf-role { grid-column: 1; grid-row: 3; font-size: 10px; letter-spacing: .12em; }
-  .pf-body { grid-column: 2; grid-row: 2 / span 3; margin: 5px 0 0; font-size: 12px; line-height: 1.8; }
-  .pf-foot { grid-column: 3; grid-row: 2 / span 3; gap: 10px; }
-  .pf-cat { height: 74px; }
-  .pf-links a { padding: 6px 0; font-size: 10px; letter-spacing: .14em; }
-  .pf-links a span { font-size: 9px; }
-
-  /* 个人信息的带子盖住左下角：返回键让到带子上面去 */
-  body:has(#profile:not(.hidden)) .nav-back { bottom: calc(33vh + 12px); }
 
   .nav-back { bottom: 20px; left: 20px; }
 }
