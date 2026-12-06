@@ -1415,8 +1415,8 @@ function renderHeroLayer() {
   heroLayer.canvas.style.display = visible ? 'block' : 'none';
   if (!visible) return;
   measureHeroLayer();
-  // In slides mode, render the corner product with anchorCam so mouse/gyro parallax never shifts it relative to the PPT.
-  const heroCam = (S.mode === 'slides' || S.heroMix > 0.01) && anchorCam ? anchorCam : camera;
+  // Render the showcase & slides hero consistently with anchorCam so closing slides never jumps on the final frame.
+  const heroCam = (S.mode === 'slides' || S.mode === 'showcase' || S.heroMix > 0.001) && anchorCam ? anchorCam : camera;
   heroLayer.renderer.render(heroLayer.scene, heroCam);
 }
 
@@ -1787,7 +1787,7 @@ function hoverHit() {
   }
   if (!targets.length) return null;
 
-  raycaster.setFromCamera(pointer, S.mode === 'slides' && anchorCam ? anchorCam : camera);
+  raycaster.setFromCamera(pointer, (S.mode === 'slides' || S.mode === 'showcase') && anchorCam ? anchorCam : camera);
   if (['home','machine','picking','mailbox'].includes(S.mode)){const animal=streetLife?.pick(raycaster);if(animal)return animal;}
   const hits = raycaster.intersectObjects(targets, true);
   let front = null;
@@ -2527,6 +2527,7 @@ function startDelivery(work, slot, hero, token, probe) {
         hero.rotation.set(S.heroPose.pitch, S.heroPose.yaw, 0);
         /* the camera settles on the showcase framing */
         // Keep the in-flight camera curve; starting it again here caused a hitch.
+        S.busy = false;
         setMode('showcase');
         showHeroCard();
       }, tag);
@@ -2797,7 +2798,7 @@ function returnFromCollectionShowcase() {
 }
 
 function insertShowcaseTapeToRadio() {
-  if (!S.hero || S.heroWork?.kind !== 'tape' || S.busy || S.opening) return;
+  if (!S.hero || S.heroWork?.kind !== 'tape' || S.mode !== 'showcase' || S.opening) return;
   const work = S.heroWork;
   const slot = S.heroSlot;
   const index = Number(work.code[1]) - 1;
@@ -3345,7 +3346,7 @@ function closeSlides() {
       opening?.tick(lerp(startP, 0, k));
     }, (k) => k, () => {
       opening?.reset();
-      S.opening = false; S.closingSlides = false; showHeroCard();
+      S.opening = false; S.closingSlides = false; S.busy = false; showHeroCard();
     }, 'product-open');
   }, 'slides');
 }
@@ -3374,7 +3375,7 @@ function measureHero() {
  * is the real thing from the real shelf — cloned, re-centred and handed over.
  */
 function swapHero(work) {
-  if (!work) return;
+  if (!work || S.closingSlides) return;
   const slot = S.products.slots.get(work.code);
   if (!slot) return;
 

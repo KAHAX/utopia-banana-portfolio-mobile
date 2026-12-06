@@ -169,6 +169,7 @@ function getBookPageTexture(variant = 0) {
   ctx.textAlign = 'left';
 
   const tex = new THREE.CanvasTexture(canvas);
+  tex.flipY = false; // glTF book-page UVs use top-left origin (V=0 at top)
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
   tex.needsUpdate = true;
