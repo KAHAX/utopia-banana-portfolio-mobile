@@ -131,12 +131,13 @@ const cam = {
 const VIEWS = {
   home: QUALITY.mobile ? {
     key: 'home',
-    // Centered horizontally on the floating island & laser axis; closer so the pipe sits cleanly near the bottom.
-    tgt: [-0.03, 1.02, 0.02], theta: -0.50, phi: 1.300,
+    // Mathematically centered on the floating island & laser axis (0, y, 0); closer so the pipe sits cleanly near the bottom.
+    tgt: [0, 1.02, 0], theta: -0.50, phi: 1.300,
     fit: 3.92, rMin: 7.1, rMax: 9.0,
   } : {
     key: 'home',
-    tgt: [-0.25, 1.20, -0.10], theta: -0.555, phi: 1.300,
+    // Mathematically centered on the floating island & laser axis (0, y, 0).
+    tgt: [0, 1.20, 0], theta: -0.555, phi: 1.300,
     /* the width of the world that has to be visible at the machine's own plane.
        It was 7.2, which left the machine a long way off on a tablet held
        upright: the picture was showing the whole island and the machine was
