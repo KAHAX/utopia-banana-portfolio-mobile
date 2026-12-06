@@ -749,12 +749,12 @@ export function buildEnvironment(scene, layout, renderer, root = scene) {
         // so NUM_RECT_AREA_LIGHTS compiles to 0 across all PBR shaders (~5x faster mobile fragment cost).
         if (spec.name === 'Vending - cyan spill' || spec.name === 'Shelf product fill') {
           const isShelf = spec.name === 'Shelf product fill';
-          const l = new THREE.PointLight(color, isShelf ? 0.95 : 2.1, isShelf ? 2.4 : 4.4, 2);
+          const l = new THREE.PointLight(color, isShelf ? 1.85 : 3.1, isShelf ? 3.2 : 5.2, 2);
           l.position.set(...spec.pos);
           rig.add(l);
           made[spec.name] = l;
         } else if (spec.name === 'Moon - periwinkle rim') {
-          const l = new THREE.DirectionalLight(color, 1.35);
+          const l = new THREE.DirectionalLight(color, 1.45);
           l.position.set(...spec.pos);
           l.target.position.set(spec.pos[0] + aim.x * 4, spec.pos[1] + aim.y * 4, spec.pos[2] + aim.z * 4);
           rig.add(l, l.target);

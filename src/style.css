@@ -1440,3 +1440,215 @@ body.island-intro #day-night,body.scene-resetting #day-night,body.island-intro #
   #collection .collection-item { flex: 0 0 34px; width: 34px; }
   #heroTapeBtn { padding: 7px 14px; font-size: 11px; }
 }
+
+/* --------------------------------------------------- Mobile UX & UI Polish */
+body.is-mobile #stage {
+  touch-action: none;
+}
+
+@media (max-width: 640px) {
+  /* Picker: clean dark frosted bottom sheet with high contrast & breathing room */
+  #picker {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: none;
+    max-height: 66vh;
+    transform: none;
+    padding: 20px 18px calc(14px + env(safe-area-inset-bottom));
+    background: rgba(11, 15, 26, 0.92);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    z-index: 95;
+  }
+  #picker::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  #picker .pk-head {
+    padding: 4px 42px 12px 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  #picker .pk-title {
+    font-size: 19px;
+    font-weight: 500;
+    color: #f6f2e9;
+    gap: 8px;
+  }
+  #picker .pk-title .pk-title-en {
+    font-size: 10px;
+    letter-spacing: .22em;
+    color: rgba(237, 231, 220, 0.48);
+  }
+  #picker .pk-sub {
+    margin-top: 4px;
+    font-size: 10.5px;
+    letter-spacing: .12em;
+    color: rgba(237, 231, 220, 0.68);
+  }
+  #picker .pk-close {
+    top: 2px;
+    right: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f4efe6;
+    font-size: 18px;
+  }
+  #picker .pk-rows {
+    padding: 6px 2px 8px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  #picker .pk-cat {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 9px;
+    row-gap: 9px;
+    padding: 12px 0 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  #picker .pk-cat-head {
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
+  #picker .pk-cat-head::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+  #picker .pk-cat-cn {
+    font-size: 13px;
+    font-weight: 500;
+    color: #f4efe6;
+    letter-spacing: .04em;
+  }
+  #picker .pk-cat-en {
+    font-size: 9px;
+    letter-spacing: .16em;
+    color: rgba(237, 231, 220, 0.48);
+  }
+  #picker .pk-work {
+    min-height: 62px;
+    padding: 10px 11px;
+    gap: 3px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    overflow: hidden;
+  }
+  #picker .pk-work::before {
+    width: 3px;
+    border-radius: 11px 0 0 11px;
+  }
+  #picker .pk-work:active {
+    transform: scale(0.98);
+    background: rgba(255, 255, 255, 0.10);
+  }
+  #picker .pk-work.is-sel {
+    border-color: var(--accent);
+    background: rgba(224, 92, 68, 0.16);
+    box-shadow: 0 0 0 1px rgba(224, 92, 68, 0.25);
+  }
+  #picker .pk-name-cn {
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #f7f3eb;
+  }
+  #picker .pk-en {
+    font-size: 9px;
+    letter-spacing: .10em;
+    color: rgba(237, 231, 220, 0.56);
+  }
+  #picker .pk-price {
+    margin-top: 2px;
+    font-size: 10.5px;
+    color: #f3cc95;
+    letter-spacing: .05em;
+  }
+  #picker .pk-foot {
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 10px;
+    color: rgba(237, 231, 220, 0.52);
+    text-align: center;
+  }
+  /* Hide bottom floating controls while picker bottom sheet is open to prevent overlap */
+  body:has(#picker:not(.hidden)) #nav-back,
+  body:has(#picker:not(.hidden)) #achievements,
+  body:has(#picker:not(.hidden)) #lang-btn,
+  body:has(#picker:not(.hidden)) #music-waveform {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Showcase hero card: centered glass plate docked cleanly above bottom controls */
+  #heroCard {
+    left: 50% !important;
+    top: auto !important;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: calc(100vw - 32px);
+    max-width: 390px;
+    padding: 15px 18px 14px;
+    background: rgba(11, 15, 26, 0.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    text-shadow: none;
+    z-index: 42;
+  }
+  #heroCard .hc-name {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    line-height: 1.25;
+    color: #f7f3eb;
+  }
+  #heroCard .hc-en {
+    margin-top: 3px;
+    font-size: 9.5px;
+    letter-spacing: .18em;
+    color: rgba(237, 231, 220, 0.56);
+  }
+  #heroCard .hc-desc {
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: rgba(244, 239, 230, 0.88);
+  }
+  #heroCard .hc-meta {
+    margin-top: 8px;
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: #f3cc95;
+  }
+  /* Prevent waveform & language toggle from overlapping the bottom showcase card */
+  body:has(#heroCard:not(.hidden)) #music-waveform,
+  body:has(#heroCard:not(.hidden)) #lang-btn {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}

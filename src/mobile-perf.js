@@ -1,17 +1,14 @@
-// Mobile hardware profiler + real-time crisp HD LOD controller (no blurry pixelation!).
-// Adjusts render resolution, bloom, god-rays, and shadows cleanly while keeping every frame sharp.
+// Mobile 2-mode performance controller: FAST (direct-to-screen crisp) and HD (bloom + reflections).
+// Keeps lighting and shadows consistent across both modes with zero sudden pipeline pops.
 
 const LEVELS = [
-  { id: 0, label: 'HD',   cn: '高清', scale: 0.90, bloom: true,  godRays: true,  shadows: true,  reflections: true },
-  { id: 1, label: 'FAST', cn: '流畅', scale: 0.85, bloom: false, godRays: false, shadows: true,  reflections: false },
-  { id: 2, label: 'LITE', cn: '极速', scale: 0.72, bloom: false, godRays: false, shadows: false, reflections: false },
+  { id: 0, label: 'FAST', cn: '流畅', scale: 0.85, bloom: false, godRays: false, shadows: true, reflections: false },
+  { id: 1, label: 'HD',   cn: '高清', scale: 0.92, bloom: true,  godRays: true,  shadows: true, reflections: true  },
 ];
 
 const MODES = [
-  { key: 'auto', badge: 'AUTO', title: '智能流畅（自动降载保清晰）' },
-  { key: 'hd',   badge: 'HD',   title: '高清模式', level: 0 },
-  { key: 'fast', badge: 'FAST', title: '流畅模式', level: 1 },
-  { key: 'lite', badge: 'LITE', title: '极速模式', level: 2 },
+  { key: 'fast', badge: 'FAST', title: '流畅模式', level: 0 },
+  { key: 'hd',   badge: 'HD',   title: '高清模式', level: 1 },
 ];
 
 export function detectMobileTier(gl) {
@@ -35,18 +32,9 @@ export function createMobilePerf({ gl, onChange, onActivity = () => {} }) {
   const hw = detectMobileTier(gl);
   const params = new URLSearchParams(location.search);
   const urlMode = params.get('perf');
-  let modeIndex = urlMode === 'fast' ? 2 : urlMode === 'lite' ? 3 : urlMode === 'hd' ? 1 : 0;
-  // Start all mobile devices directly in FAST (zero-composer direct-to-screen HD) for instant smooth performance.
-  let autoLevel = 1;
-  let activeLevel = MODES[modeIndex].level ?? autoLevel;
-
-  let avgMs = 24;
-  let elapsed = 0;
-  let slowSec = 0;
-  let fastSec = 0;
-  let spikes = 0;
-  let spikeWindow = 0;
-  let cooldown = 3.0;
+  // Default to FAST (direct-to-screen crisp rendering); ?perf=hd starts in HD.
+  let modeIndex = urlMode === 'hd' ? 1 : 0;
+  let activeLevel = MODES[modeIndex].level;
   let noteTimer = 0;
 
   const button = document.createElement('button');
@@ -78,34 +66,20 @@ export function createMobilePerf({ gl, onChange, onActivity = () => {} }) {
   function renderButton() {
     const mode = MODES[modeIndex];
     const lvl = LEVELS[activeLevel];
-    button.textContent = mode.key === 'auto' ? (activeLevel > 0 ? lvl.label : 'AUTO') : mode.badge;
-    button.title = `${mode.title} · 当前：${lvl.cn}`;
+    button.textContent = mode.badge;
+    button.title = `${mode.title}（点击切换）`;
     button.setAttribute('aria-label', button.title);
-    button.classList.toggle('is-pixel', activeLevel > 0);
-  }
-
-  function applyLevel(nextLevel, announce = false) {
-    const clamped = Math.max(0, Math.min(LEVELS.length - 1, nextLevel));
-    const changed = clamped !== activeLevel;
-    activeLevel = clamped;
-    renderButton();
-    if (changed) {
-      const cfg = LEVELS[activeLevel];
-      onChange(cfg);
-      if (announce) showNote(`自动优化 · ${cfg.cn}模式`);
-    }
+    button.classList.toggle('is-pixel', activeLevel === 0);
   }
 
   button.onclick = () => {
     onActivity();
     modeIndex = (modeIndex + 1) % MODES.length;
     const mode = MODES[modeIndex];
-    const target = mode.level ?? autoLevel;
-    const prev = activeLevel;
-    activeLevel = target;
+    activeLevel = mode.level;
     renderButton();
-    if (activeLevel !== prev) onChange(LEVELS[activeLevel]);
-    showNote(`${mode.title}（${LEVELS[activeLevel].cn}）`);
+    onChange(LEVELS[activeLevel]);
+    showNote(`已切换 · ${mode.title}`);
   };
 
   renderButton();
@@ -114,31 +88,6 @@ export function createMobilePerf({ gl, onChange, onActivity = () => {} }) {
   return {
     hw,
     get level() { return LEVELS[activeLevel]; },
-    sample(ms, { busy = false } = {}) {
-      if (MODES[modeIndex].key !== 'auto') return;
-      if (!Number.isFinite(ms) || ms <= 0 || ms > 300) return;
-      const dt = ms / 1000;
-      avgMs += (ms - avgMs) * (1 - Math.exp(-dt / 0.55));
-      elapsed += dt;
-      cooldown = Math.max(0, cooldown - dt);
-      spikeWindow += dt;
-      if (ms > 55) spikes++;
-      if (spikeWindow > 2.2) { spikeWindow = 0; spikes = 0; }
-
-      slowSec = avgMs > 36 ? slowSec + dt : Math.max(0, slowSec - dt * 0.5);
-      fastSec = avgMs < 22 ? fastSec + dt : 0;
-
-      if (elapsed < 2.0 || cooldown > 0 || busy) return;
-
-      if ((slowSec > 1.2 || spikes >= 3) && autoLevel < LEVELS.length - 1) {
-        autoLevel++;
-        slowSec = 0; fastSec = 0; spikes = 0; cooldown = 4.0;
-        applyLevel(autoLevel, true);
-      } else if (fastSec > 10 && autoLevel > (hw.tier === 0 ? 1 : 0)) {
-        autoLevel--;
-        slowSec = 0; fastSec = 0; cooldown = 8;
-        applyLevel(autoLevel, true);
-      }
-    },
+    sample() {},
   };
 }

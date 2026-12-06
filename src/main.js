@@ -129,7 +129,12 @@ const cam = {
  * framing is about a single object rather than a view of the street.
  */
 const VIEWS = {
-  home: {
+  home: QUALITY.mobile ? {
+    key: 'home',
+    // Centered horizontally on the floating island & laser axis; closer so the pipe sits cleanly near the bottom.
+    tgt: [-0.03, 1.02, 0.02], theta: -0.50, phi: 1.300,
+    fit: 3.92, rMin: 7.1, rMax: 9.0,
+  } : {
     key: 'home',
     tgt: [-0.25, 1.20, -0.10], theta: -0.555, phi: 1.300,
     /* the width of the world that has to be visible at the machine's own plane.
@@ -139,14 +144,24 @@ const VIEWS = {
        stands on a wide monitor, and the machine is the nearer of the two. */
     fit: 4.8, rMin: 9.4, rMax: 12.0,
   },
-  machine: {
+  machine: QUALITY.mobile ? {
+    key: 'machine',
+    // Closer portrait framing on the vending machine; tilting the phone right reveals the mailbox for tapping.
+    tgt: [-0.26, 1.28, 0.36], theta: 0, phi: 1.498,
+    fit: 1.62, fitH: 1.82, rMin: 2.80, rMax: 4.10,
+  } : {
     key: 'machine',
     /* the frame is wide enough to keep the postbox in sight on the right:
        hovering it is how the visitor finds the other half of the site */
     tgt: [-0.18, 1.30, 0.30], theta: 0, phi: 1.498,
     fit: 2.90, fitH: 1.75, rMin: 2.60, rMax: 6.00,
   },
-  showcase: {
+  showcase: QUALITY.mobile ? {
+    key: 'showcase',
+    // Slightly lower target shifts the 3D product cleanly into the upper-center above the bottom mobile card.
+    tgt: [-0.28, 1.06, 0.42], theta: 0, phi: 1.500,
+    r: 2.15,
+  } : {
     key: 'showcase',
     tgt: [-0.28, 1.22, 0.42], theta: 0, phi: 1.500,
     r: 1.90,
@@ -198,7 +213,7 @@ const TURN_MAX = 1.12;
 const TILT_MIN = 0.88;
 const TILT_MAX = 1.52;
 /** and how far the wheel may pull the camera in or out */
-const ZOOM_MIN = 0.82;
+const ZOOM_MIN = QUALITY.mobile ? 0.62 : 0.82;
 const ZOOM_MAX = 1.22;
 
 /** the distance the product is held at while it is being looked at */
@@ -965,6 +980,7 @@ async function boot() {
   achievements=createAchievements({onActivity:()=>guigui?.playerActivity()});
   weatherToggle=createWeatherToggle({weatherScore,onActivity:()=>guigui?.playerActivity(),onToggle:()=>achievements?.unlock('weather')});
   if (QUALITY.mobile) {
+    document.body.classList.add('is-mobile');
     mobilePerf = createMobilePerf({
       gl: renderer.getContext(),
       onActivity: () => guigui?.playerActivity(),
@@ -1812,17 +1828,81 @@ function wireInput(canvas) {
   raycaster.layers.enable(LETTER_LAYER);
   pointer = new THREE.Vector2();
 
+  let gyroActive = false;
+  if (QUALITY.mobile && typeof window !== 'undefined' && 'DeviceOrientationEvent' in window) {
+    let baseBeta = null;
+    let baseGamma = null;
+    const onOrient = (e) => {
+      if (STILL || e.beta == null || e.gamma == null) return;
+      gyroActive = true;
+      if (baseBeta === null || baseGamma === null) {
+        baseBeta = e.beta;
+        baseGamma = e.gamma;
+      } else {
+        // Gently adapt neutral hold angle so tilting from any posture stays comfortable.
+        baseBeta += (e.beta - baseBeta) * 0.006;
+        baseGamma += (e.gamma - baseGamma) * 0.006;
+      }
+      const dGamma = clamp((e.gamma - baseGamma) / 22, -1, 1);
+      const dBeta = clamp((e.beta - baseBeta) / 18, -1, 1);
+      parallax.tx = dGamma;
+      parallax.ty = -dBeta;
+    };
+    const startGyro = () => {
+      window.addEventListener('deviceorientation', onOrient, { passive: true });
+    };
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      const requestOnce = () => {
+        DeviceOrientationEvent.requestPermission()
+          .then((res) => { if (res === 'granted') startGyro(); })
+          .catch(() => {});
+      };
+      window.addEventListener('pointerdown', requestOnce, { once: true, passive: true });
+    } else {
+      startGyro();
+    }
+  }
+
   const ndc = (e) => {
     const r = canvas.getBoundingClientRect();
     pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
     pointer.y = -((e.clientY - r.top) / r.height) * 2 + 1;
     if (STILL) return;
+    if (QUALITY.mobile && (gyroActive || e.pointerType === 'touch')) return;
     parallax.tx = pointer.x;
     parallax.ty = pointer.y;
   };
 
+  // Two-finger pinch-to-zoom state for mobile touchscreens.
+  const activeTouches = new Map();
+  let pinchDist = 0;
+  let wasPinching = false;
+
   window.addEventListener('pointermove',e=>{if(e.target!==canvas)ndc(e);},{passive:true});
   canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch' && activeTouches.has(e.pointerId)) {
+      activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activeTouches.size === 2) {
+        const pts = [...activeTouches.values()];
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (pinchDist > 8 && dist > 8) {
+          const ratio = pinchDist / dist;
+          if (S.envelope && (S.envState === 'out' || S.envState === 'center')) {
+            S.envScale = clamp(S.envScale / ratio, 0.5, 2.4);
+          } else {
+            const v = S.viewObj;
+            if (v && v.fit && !S.anim) {
+              S.zoom = clamp(S.zoom * ratio, ZOOM_MIN, ZOOM_MAX);
+              cam.r = radiusFor(v) * S.zoom;
+            }
+          }
+          S.uiDirty = true;
+        }
+        pinchDist = dist;
+        wasPinching = true;
+        return;
+      }
+    }
     ndc(e);
     if (guigui?.inputLocked) { cancelStageControl(); return; }
     // Recover from a release outside the canvas or an interrupted pointer sequence.
@@ -1872,8 +1952,23 @@ function wireInput(canvas) {
 
   canvas.addEventListener('pointerdown', (e) => {
     if (guigui?.inputLocked) { cancelStageControl(); return; }
+    if (e.pointerType === 'touch') {
+      activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activeTouches.size === 2) {
+        const pts = [...activeTouches.values()];
+        pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        wasPinching = true;
+        dragging = false;
+        stagePointerId = null;
+        cancelledStageClick = true;
+        canvas.classList.remove('drag');
+        return;
+      }
+      if (activeTouches.size > 2) return;
+    }
     if(e.button!==0||!e.isPrimary)return;
     cancelledStageClick = false;
+    wasPinching = false;
     stagePointerId = e.pointerId;
     ndc(e);
     dragging = true;
@@ -1886,6 +1981,10 @@ function wireInput(canvas) {
   });
 
   const endDrag = (e) => {
+    if (e.pointerType === 'touch') {
+      activeTouches.delete(e.pointerId);
+      if (activeTouches.size < 2) pinchDist = 0;
+    }
     if (e.pointerId !== stagePointerId) return;
     finishStageDrag();
     stagePointerId = null;
@@ -3966,12 +4065,15 @@ function frame() {
     S.uiDirty = true;
   }
 
-  /* 5 — mouse parallax: the frame is alive without letting the scene be spun */
-  parallax.x += (parallax.tx - parallax.x) * Math.min(1, dt * 3.2);
-  parallax.y += (parallax.ty - parallax.y) * Math.min(1, dt * 3.2);
-  const wantAmp = S.mode === 'home' ? 0.05 : 0.03;
+  /* 5 — mouse / gyro parallax: the frame is alive without letting the scene be spun */
+  parallax.x += (parallax.tx - parallax.x) * Math.min(1, dt * (QUALITY.mobile ? 4.2 : 3.2));
+  parallax.y += (parallax.ty - parallax.y) * Math.min(1, dt * (QUALITY.mobile ? 4.2 : 3.2));
+  const wantAmp = QUALITY.mobile
+    ? ((S.mode === 'machine' || S.mode === 'picking') ? 0.28 : S.mode === 'home' ? 0.08 : 0.04)
+    : (S.mode === 'home' ? 0.05 : 0.03);
   S.parallaxAmp = THREE.MathUtils.damp(S.parallaxAmp ?? wantAmp, wantAmp, 5, dt);
   const amp = S.parallaxAmp;
+  const ampY = QUALITY.mobile ? Math.min(amp, 0.06) : amp * 0.6;
   camPosition(cam, camera.position);
   camera.lookAt(cam.tgt);
   /* the pose before the parallax is what the chalk notes are measured against:
@@ -3986,7 +4088,7 @@ function frame() {
     anchorCam.matrixWorldInverse.copy(anchorCam.matrixWorld).invert();
   }
   camera.rotateY(-parallax.x * amp);
-  camera.rotateX(-parallax.y * amp * 0.6);
+  camera.rotateX(-parallax.y * ampY);
   // Resolve one queued hover against this frame's camera; idle pointers refresh at 10 Hz.
   camera.updateMatrixWorld();
   if(guigui?.task==='lamp' && !dayNight.lampAvailable)guigui.playerActivity();
@@ -4003,8 +4105,10 @@ function frame() {
   dofU.uResolution.value.set(composer.readBuffer.width,composer.readBuffer.height);
   dofU.uFocus.value.set(S.focus.x, S.focus.y);
   dofU.uStrength.value += (S.dofWant - dofU.uStrength.value) * Math.min(1, dt * 3.0);
-  // Skip both 9-tap full-screen DoF passes when blur strength is effectively zero (big mobile GPU win).
-  const dofActive = !fxOff('nodof') && (dofU.uStrength.value > 0.005 || S.dofFlat > 0.005);
+  // Skip both 9-tap full-screen DoF passes when blur strength is effectively zero,
+  // or in mobile FAST mode so FAST stays 100% on the direct-to-screen pipeline across all views (zero lighting pop).
+  const mobileFastMode = QUALITY.mobile && !bloomPass.enabled;
+  const dofActive = !fxOff('nodof') && !mobileFastMode && (dofU.uStrength.value > 0.005 || S.dofFlat > 0.005);
   dofPass.enabled = dofActive;
   dofPassVertical.enabled = dofActive;
 
@@ -4404,18 +4508,30 @@ function tickHero(dt) {
 function placeHeroCard() {
   const card = $('#heroCard');
   if (!card || !S.hero) return;
+  const isCompact = QUALITY.mobile || window.innerWidth <= 640;
   const p = S.hero.position.clone().project(camera);
   const sx = (p.x * 0.5 + 0.5) * window.innerWidth;
   const half = heroScreenHalfHeight();
   const centerY = (-p.y * 0.5 + 0.5) * window.innerHeight;
-  const sy = centerY + half + 26;
-  card.style.left = `${clamp(sx, 200, window.innerWidth - 200)}px`;
-  card.style.top = `${clamp(sy, 90, window.innerHeight - 190)}px`;
+  if (isCompact) {
+    // Dock cleanly in the bottom safe zone via CSS (prevents overlap & clamp bugs on narrow screens).
+    card.style.left = '';
+    card.style.top = '';
+  } else {
+    const sy = centerY + half + 26;
+    card.style.left = `${clamp(sx, 200, window.innerWidth - 200)}px`;
+    card.style.top = `${clamp(sy, 90, window.innerHeight - 190)}px`;
+  }
   const tapeBtn = $('#heroTapeBtn');
   if (tapeBtn && !tapeBtn.classList.contains('hidden')) {
-    const topY = centerY - half - 22;
-    tapeBtn.style.left = `${clamp(sx, 120, window.innerWidth - 120)}px`;
-    tapeBtn.style.top = `${clamp(topY, 88, window.innerHeight - 240)}px`;
+    if (isCompact) {
+      tapeBtn.style.left = '50%';
+      tapeBtn.style.top = `${clamp(centerY - half - 18, 122, window.innerHeight * 0.42)}px`;
+    } else {
+      const topY = centerY - half - 22;
+      tapeBtn.style.left = `${clamp(sx, 120, window.innerWidth - 120)}px`;
+      tapeBtn.style.top = `${clamp(topY, 88, window.innerHeight - 240)}px`;
+    }
   }
 }
 
