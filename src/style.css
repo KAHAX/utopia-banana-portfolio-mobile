@@ -499,24 +499,7 @@ html, body {
 #sl-prev:hover,
 #sl-next:hover { transform: translate(-50%, -50%) scale(1.06); }
 .sl-close {
-  position: absolute;
-  /* below the top bar: the navigation lives in that band */
-  top: 88px;
-  right: 34px;
-  z-index: 3;
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  appearance: none;
-  background: none;
-  border: 1px solid var(--line);
-  color: var(--ink-dim);
-  font-family: var(--font);
-  font-size: 15px;
-  line-height: 1;
-  cursor: pointer;
-  transition: color .16s ease, border-color .16s ease;
+  display: none !important;
 }
 .sl-close:hover {
   color: var(--accent);
@@ -972,8 +955,9 @@ html.fx-off #heroCard { background: transparent; }
   .pf-links a { padding: 6px 0; font-size: 10px; letter-spacing: .14em; }
   .pf-links a span { font-size: 9px; }
 
-  /* 个人信息的带子盖住左下角：返回键让到带子上面去 */
-  body:has(#profile:not(.hidden)) .nav-back { bottom: calc(36vh + 12px); }
+  /* 个人信息的带子盖住底边：返回键与成就按钮一起让到带子上面去 */
+  body:has(#profile:not(.hidden)) .nav-back,
+  body:has(#profile:not(.hidden)) #achievements { bottom: calc(36vh + 12px); }
 }
 
 @media (max-width: 900px) {
@@ -1027,7 +1011,8 @@ html.fx-off #heroCard { background: transparent; }
   }
   .pf-body { grid-column: 1; grid-row: 4; }
   .pf-foot { grid-column: 1; grid-row: 5; }
-  body:has(#profile:not(.hidden)) .nav-back { bottom: calc(62vh + 12px); }
+  body:has(#profile:not(.hidden)) .nav-back,
+  body:has(#profile:not(.hidden)) #achievements { bottom: calc(62vh + 12px); }
 }
 
 @media (max-width: 720px) {

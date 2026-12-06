@@ -87,18 +87,27 @@ function ramp(param,value,seconds=1.1){param.cancelAndHoldAtTime(ctx.currentTime
 function prepareTapes(){prepare();if(tapeDecks.length)return;
  for(let i=0;i<2;i++){const audio=new Audio();audio.preload='none';audio.loop=true;audio.hidden=true;audio.id='cassette-deck-'+i;document.body.append(audio);const level=ctx.createGain();level.gain.value=0;ctx.createMediaElementSource(audio).connect(level);level.connect(analyser);tapeDecks.push({audio,level});}
 }
-async function playTape(index,owner='player'){
+async function playTape(index,owner='player',opts={}){
  if(!Number.isInteger(index)||index<0||index>4||(tapeOwner==='player'&&owner!=='player'))return false;
+ const delayMs=Math.max(0,Number(opts?.delayMs)||0);
  prepareTapes();sounds.unlock();const token=++tapeToken;const next=tapeDeck===0?1:0,deck=tapeDecks[next];
  deck.token=token;deck.audio.pause();deck.level.gain.cancelScheduledValues(ctx.currentTime);deck.level.gain.value=0;
  deck.audio.src=new URL(`audio/cassettes/b${index+1}.mp3`,document.baseURI).href;
  activeTape=index;tapeOwner=owner;enabled=true;musicEvent();
- try{await Promise.all([ctx.resume(),deck.audio.play()]);if(token!==tapeToken){if(deck.token===token)deck.audio.pause();return false;}
-  tapeDeck=next;deck.title=tapeTitles[index];setTitle(deck.title);playing=true;visualDirty=true;bottom.classList.add('playing');audioNotice.textContent='';
-  ramp(gain.gain,.20);channels.forEach(c=>ramp(c.gain,0));
-  tapeDecks.forEach((d,i)=>ramp(d.level.gain,i===next?1:0));
-  setTimeout(()=>{if(token===tapeToken){tracks.forEach(a=>a.pause());tapeDecks.forEach((d,i)=>{if(i!==next)d.audio.pause();});}},1200);
-  musicEvent();return true;
+ // Call ctx.resume() & deck.audio.play() synchronously inside the user gesture to satisfy iOS/Chrome autoplay policy.
+ const resumeP=ctx.resume();
+ const playP=deck.audio.play();
+ try{await Promise.all([resumeP,playP]);if(token!==tapeToken){if(deck.token===token)deck.audio.pause();return false;}
+  const activate=()=>{
+   if(token!==tapeToken)return;
+   tapeDeck=next;deck.title=tapeTitles[index];setTitle(deck.title);playing=true;visualDirty=true;bottom.classList.add('playing');audioNotice.textContent='';
+   ramp(gain.gain,.20);channels.forEach(c=>ramp(c.gain,0));
+   tapeDecks.forEach((d,i)=>ramp(d.level.gain,i===next?1:0));
+   setTimeout(()=>{if(token===tapeToken){tracks.forEach(a=>a.pause());tapeDecks.forEach((d,i)=>{if(i!==next)d.audio.pause();});}},1200);
+   musicEvent();
+  };
+  if(delayMs>0){setTimeout(activate,delayMs);}else{activate();}
+  return true;
  }catch(e){if(token===tapeToken){activeTape=null;tapeOwner=null;musicEvent();reportAudioError(e);}return false;}
 }
 function stopTape(owner='player'){

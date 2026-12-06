@@ -300,13 +300,13 @@ const STAGE = {
     focus: 'hero', dof: 0.92, screen: 'selected', drag: null,
   },
   showcase: {
-    prompt: 'select', hits: ['hero'],
+    prompt: null, hits: ['hero'],
     /* the product is the only sharp thing in the picture: the machine behind
        it goes soft, so the eye has nowhere else to go */
     focus: 'hero', dof: 1.0, dofUniform: true, screen: 'selected', drag: 'product',
   },
   slides: {
-    prompt: null, hits: [],
+    prompt: null, hits: ['hero'],
     focus: 'hero', dof: 1.0, dofUniform: true, screen: 'selected', drag: 'product',
   },
   returning: {prompt:null,hits:[],focus:'machine',dof:1,screen:'selected',drag:null},
@@ -1415,7 +1415,9 @@ function renderHeroLayer() {
   heroLayer.canvas.style.display = visible ? 'block' : 'none';
   if (!visible) return;
   measureHeroLayer();
-  heroLayer.renderer.render(heroLayer.scene, camera);
+  // In slides mode, render the corner product with anchorCam so mouse/gyro parallax never shifts it relative to the PPT.
+  const heroCam = (S.mode === 'slides' || S.heroMix > 0.01) && anchorCam ? anchorCam : camera;
+  heroLayer.renderer.render(heroLayer.scene, heroCam);
 }
 
 /** the product moves between the street and the canvas in front of the deck */
@@ -1785,7 +1787,7 @@ function hoverHit() {
   }
   if (!targets.length) return null;
 
-  raycaster.setFromCamera(pointer, camera);
+  raycaster.setFromCamera(pointer, S.mode === 'slides' && anchorCam ? anchorCam : camera);
   if (['home','machine','picking','mailbox'].includes(S.mode)){const animal=streetLife?.pick(raycaster);if(animal)return animal;}
   const hits = raycaster.intersectObjects(targets, true);
   let front = null;
@@ -2058,6 +2060,7 @@ function wireInput(canvas) {
 function onClick() {
   const hit = hoverHit();
   const mode = S.mode;
+  if (mode === 'slides' && hit?.kind === 'hero') { closeSlides(); return; }
   if(hit?.kind==='guigui'){if(guigui?.state==='parked')achievements?.unlock('guigui');guigui?.click();return;}
   guigui?.playerActivity();
   if(hit?.kind==='snowRoof'||hit?.kind==='snowCliff'){achievements?.unlock('snow');weather.shed(hit);return;}
@@ -2816,6 +2819,8 @@ function insertShowcaseTapeToRadio() {
 
   const token = ++S.seq;
   S.busy = true;
+  // Unlock & start cassette audio synchronously inside the click gesture, fading in when the tape enters the deck.
+  void radioMusic.playTape(index, 'player', { delayMs: 920 });
   $('#heroTapeBtn')?.classList.add('hidden');
   $('#heroCard')?.classList.add('hidden');
   cancelTweens('collection-insert');
@@ -2861,10 +2866,9 @@ function insertShowcaseTapeToRadio() {
     tapeObj.scale.setScalar(lerp(startScale, deckScale, k));
   }, easeInOutCubic, () => {
     if (token !== S.seq) return;
-    // Phase 2: slide cassette into the radio deck & start the track.
+    // Phase 2: slide cassette into the radio deck (audio already unlocked on click & fades in here).
     sounds.play('tape');
     achievements?.unlock('tape');
-    void radioMusic.playTape(index, 'player');
     tween(1.15, (k) => {
       if (token !== S.seq) return;
       insertion.tick(k);
@@ -3080,11 +3084,12 @@ function buildSlidePages() {
  * product travels out to it and back again, whatever the deck is doing.
  */
 function heroCorner() {
+  const camRef = anchorCam || camera;
   const base = S.heroBase || (S.hero ? S.hero.position.clone() : new THREE.Vector3());
   /* the corner is measured at the distance the product already stands at, so
      the size it is given there is the size it reads on the screen */
-  const dist = camera.position.distanceTo(base);
-  const perPx = (2 * Math.tan((camera.fov * Math.PI) / 360) * dist) / window.innerHeight;
+  const dist = camRef.position.distanceTo(base);
+  const perPx = (2 * Math.tan((camRef.fov * Math.PI) / 360) * dist) / window.innerHeight;
   const stage = $('#sl-stage');
   const r = S.slideRect || (stage ? stage.getBoundingClientRect() : null);
   const boxH = r && r.height ? r.height : window.innerHeight * 0.55;
@@ -3101,22 +3106,25 @@ function heroCorner() {
   /* where the product stands on the screen: the corner of the deck */
   const cx = Math.max(wPx * .55 + 12, (r ? r.left : window.innerWidth * .12) + wPx * .08);
   const cy = Math.max(96 + hPx * .5, (r ? r.top : window.innerHeight * .30) - hPx * .20);
-  return { pos: screenToWorld(cx, cy, dist, new THREE.Vector3()), scale };
+  return { pos: screenToWorld(cx, cy, dist, new THREE.Vector3(), camRef), scale };
 }
 
 function openProduct() {
   if (!S.hero || S.opening) return;
-  const hero=S.hero, token=S.seq;
-  S.opening=true;
-  const opening=hero._opening || (hero._opening=createOpening(hero,S.heroWork.kind));
+  const hero = S.hero, token = S.seq;
+  S.opening = true;
+  cancelTweens('hero-swap-open');
+  cancelTweens('product-open');
+  const opening = hero._opening || (hero._opening = createOpening(hero, S.heroWork.kind));
+  opening.tick(0);
   sounds.play(({book:'paper',can:'can',pouch:'pouch',capsule:'capsule',tape:'tape'})[S.heroWork.kind]);
   $('#heroCard')?.classList.add('hidden');
   $('#heroTapeBtn')?.classList.add('hidden');
-  tween(opening.duration,k=>{opening.tick(k);},k=>k,()=>{
-    if(token!==S.seq || hero!==S.hero){S.opening=false;return;}
+  tween(opening.duration, (k) => { opening.tick(k); }, (k) => k, () => {
+    if (token !== S.seq || hero !== S.hero) { S.opening = false; return; }
     openSlides();
-    S.opening=false;
-  },'product-open');
+    S.opening = false;
+  }, 'product-open');
 }
 
 function openSlides() {
@@ -3230,8 +3238,8 @@ function layoutSlides() {
     /* The pages are 16:9, so the panel is 16:9 as well: the picture fills it
        completely and no black is left standing around the edges.  It is
        centred in the band the panel used to take, so nothing else moves. */
-    const bandTop = window.innerHeight * (wide ? 0.11 : 0.21);
-    const bandH = window.innerHeight * (wide ? 0.74 : 0.68);
+    const bandTop = window.innerHeight * (wide ? 0.09 : 0.14);
+    const bandH = window.innerHeight * (wide ? 0.65 : 0.56);
     const h = Math.min(bandH, (w * 9) / 16);
     stage.style.height = `${Math.round(h)}px`;
     stage.style.top = `${Math.round(bandTop + (bandH - h) / 2)}px`;
@@ -3241,18 +3249,25 @@ function layoutSlides() {
     setDeckProgress(S.heroMix || 0);
   }
   const meta = $('#sl-meta');
+  const maxMetaTop = window.innerHeight - (wide ? 128 : 118);
+  const metaTop = rect ? Math.min(rect.bottom + 14, maxMetaTop) : maxMetaTop;
   if (meta) {
     meta.style.left = '50%';
     meta.style.right = 'auto';
     meta.style.transform = 'translateX(-50%)';
-    meta.style.width = wide ? 'min(68vw, 1060px)' : '86vw';
+    meta.style.width = wide ? 'min(68vw, 1060px)' : '88vw';
+    meta.style.top = `${Math.round(metaTop)}px`;
+    meta.style.bottom = 'auto';
+    meta.style.padding = '0';
   }
-  /* the dots sit in the middle of the deck, not in the middle of the page */
+  /* the dots sit cleanly below the title line, clear of the bottom music waveform */
   if (dots) {
     dots.style.left = '50%';
     dots.style.right = 'auto';
     dots.style.transform = 'translateX(-50%)';
-    dots.style.width = wide ? 'min(68vw, 1060px)' : '86vw';
+    dots.style.width = wide ? 'min(68vw, 1060px)' : '88vw';
+    dots.style.top = `${Math.round(Math.min(metaTop + (wide ? 38 : 44), window.innerHeight - 86))}px`;
+    dots.style.bottom = 'auto';
   }
   /* the arrows stand just outside the deck */
   const prev = $('#sl-prev');
@@ -3314,19 +3329,25 @@ function setDeckProgress(k) {
   for(const id of ['#sl-meta','#sl-dots','#sl-prev','#sl-next']){const el=$(id);if(el)el.style.opacity=String(k);}
 }
 function closeSlides() {
-  if(S.closingSlides || S.opening) return;
-  S.closingSlides=true;S.opening=true;
-  const hero=S.hero, el=$('#slides');
-  el?.setAttribute('aria-hidden','true');
+  if (S.closingSlides || S.opening) return;
+  S.closingSlides = true; S.opening = true;
+  const el = $('#slides');
+  el?.setAttribute('aria-hidden', 'true');
   cancelTweens('slides');
-  const from=S.heroMix;
-  tween(.85,k=>{S.heroMix=lerp(from,0,k);setDeckProgress(S.heroMix);},easeInOutCubic,()=>{
-    closePanel('#slides');setMode('showcase');
-    const opening=hero?._opening;
-    tween(opening?Math.min(opening.duration,.95):.1,k=>opening?.tick(1-k),k=>k,()=>{
-      S.opening=false;S.closingSlides=false;showHeroCard();
-    },'product-open');
-  },'slides');
+  cancelTweens('hero-swap-open');
+  const from = S.heroMix;
+  tween(0.85, (k) => { S.heroMix = lerp(from, 0, k); setDeckProgress(S.heroMix); }, easeInOutCubic, () => {
+    closePanel('#slides'); setMode('showcase');
+    const hero = S.hero;
+    const opening = hero?._opening;
+    const startP = opening ? opening.progress : 0;
+    tween(opening && startP > 0.01 ? Math.min(opening.duration, 0.85) : 0.08, (k) => {
+      opening?.tick(lerp(startP, 0, k));
+    }, (k) => k, () => {
+      opening?.reset();
+      S.opening = false; S.closingSlides = false; showHeroCard();
+    }, 'product-open');
+  }, 'slides');
 }
 
 /**
@@ -3359,7 +3380,8 @@ function swapHero(work) {
 
   const old = S.hero;
   const hero = createHero(work, work.code, slot);
-  hero._opening=createOpening(hero,work.kind);hero._opening.tick(1);
+  hero._opening = createOpening(hero, work.kind);
+  hero._opening.tick(0);
   hero.traverse((o) => { if (o.isMesh) o.userData.hit = 'hero'; });
   /* measured before the old scale is copied over, so the number is the
      product's own height and not the corner copy's */
@@ -3380,13 +3402,18 @@ function swapHero(work) {
   S.heroCode = work.code;
   S.heroSlot = slot;
   S.heroFade = 1;
-  measureHero();S.heroCorner=heroCorner();
+  measureHero(); S.heroCorner = heroCorner();
   if (old) {
-    /* The old one shares its geometry with the shelf — so it is only taken
-       off the stage, never disposed.  It is taken off *where it is*: over the
-       deck the product stands in the little canvas, not in the street, and
-       removing it from the street would leave it sitting in the corner. */
     old.removeFromParent();
+  }
+  cancelTweens('hero-swap-open');
+  if (work.kind === 'book') {
+    sounds.play('paper');
+    tween(0.95, (k) => {
+      if (S.hero === hero) hero._opening.tick(k);
+    }, (k) => k, null, 'hero-swap-open');
+  } else {
+    hero._opening.tick(1);
   }
   shadowsDirty = true;
 }
@@ -4345,7 +4372,8 @@ function tickInertia(dt) {
  * nothing of it is cut off.
  */
 function heroRectOnScreen() {
-  camera.updateMatrixWorld();
+  const camRef = (S.mode === 'slides' || S.heroMix > 0.01) && anchorCam ? anchorCam : camera;
+  camRef.updateMatrixWorld();
   const bb = _bb.setFromObject(S.hero);
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (let i = 0; i < 8; i++) {
@@ -4353,7 +4381,7 @@ function heroRectOnScreen() {
       i & 1 ? bb.max.x : bb.min.x,
       i & 2 ? bb.max.y : bb.min.y,
       i & 4 ? bb.max.z : bb.min.z,
-    ).project(camera);
+    ).project(camRef);
     const sx = (_v5.x * 0.5 + 0.5) * window.innerWidth;
     const sy = (-_v5.y * 0.5 + 0.5) * window.innerHeight;
     if (sx < x0) x0 = sx;
