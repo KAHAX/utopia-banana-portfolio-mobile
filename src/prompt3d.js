@@ -15,6 +15,7 @@
  * machine turns, the note turns with it.
  */
 import * as THREE from 'three';
+import { QUALITY } from './mobile-quality.js';
 
 /** the generated chalk art, already keyed to alpha */
 const FILES = {
@@ -222,8 +223,8 @@ export function createPrompts(renderer) {
       .addScaledVector(_up, oy);
 
     /* the note breathes, the way handwriting on a wall does not but chalk in
-     * the air does */
-    const sway = Math.sin(elapsed * 1.15) * 0.006;
+     * the air does (locked rock-steady on mobile so gyro tilt never shifts prompts) */
+    const sway = QUALITY.mobile ? 0 : Math.sin(elapsed * 1.15) * 0.006;
     _pos.addScaledVector(_up, sway);
     mesh.position.copy(_pos);
     mesh.lookAt(placeCam.position);

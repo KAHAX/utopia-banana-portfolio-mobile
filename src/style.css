@@ -1001,18 +1001,23 @@ html.fx-off #heroCard { background: transparent; }
     padding: 18px 16px 12px;
   }
   .pk-cat { grid-template-columns: repeat(2, 1fr); }
-  /* 个人信息也是：竖着读，横向排不下了 */
+  /* 个人信息：手机端收紧成紧凑底部卡片，把上方 62% 画面留给大信封展示 */
   #profile {
-    max-height: 62vh;
-    padding: 16px 20px 14px;
+    max-height: 38vh;
+    padding: 13px 16px calc(12px + env(safe-area-inset-bottom));
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto 1fr;
-    row-gap: 6px;
+    grid-template-rows: auto auto auto auto auto;
+    row-gap: 4px;
   }
-  .pf-body { grid-column: 1; grid-row: 4; }
-  .pf-foot { grid-column: 1; grid-row: 5; }
+  #profile .pf-head { padding-bottom: 5px; font-size: 9px; }
+  #profile .pf-name { margin: 3px 0 1px; font-size: 18px; }
+  #profile .pf-role { font-size: 9.5px; }
+  #profile .pf-body { grid-column: 1; grid-row: 4; margin: 4px 0 6px; font-size: 11.5px; line-height: 1.55; }
+  #profile .pf-foot { grid-column: 1; grid-row: 5; align-items: center; gap: 10px; }
+  #profile .pf-cat { height: 54px; }
+  #profile .pf-links a { padding: 5px 0; font-size: 9.5px; }
   body:has(#profile:not(.hidden)) .nav-back,
-  body:has(#profile:not(.hidden)) #achievements { bottom: calc(62vh + 12px); }
+  body:has(#profile:not(.hidden)) #achievements { bottom: calc(38vh + 12px); }
 }
 
 @media (max-width: 720px) {
@@ -1029,8 +1034,17 @@ html.fx-off #heroCard { background: transparent; }
   .sl-stage { left: 6%; right: 6%; }
   #sl-prev { left: 6%; }
   #sl-next { right: 6%; }
-  .sl-meta { padding: 0 20px; gap: 10px; }
-  .sl-title { font-size: 19px; }
+  .sl-meta {
+    padding: 0 8px;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .sl-title { font-size: 17px; line-height: 1.25; }
+  .sl-en { font-size: 9.5px; letter-spacing: .16em; opacity: .78; }
+  .sl-info { font-size: 10px; letter-spacing: .10em; line-height: 1.45; opacity: .82; max-width: 100%; }
+  .sl-dots { gap: 5px; flex-wrap: nowrap; }
+  .sl-dot { width: 5.5px; height: 5.5px; flex: none; }
   #toast { right: 20px; bottom: 20px; }
 }
 

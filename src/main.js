@@ -671,14 +671,18 @@ function screenToWorld(sx, sy, dist, out = new THREE.Vector3(), camObj = camera)
  */
 function letterAnchor(out) {
   const w = window.innerWidth, h = window.innerHeight;
-  /* Portrait or narrow viewports (including 3:4 desktop windows): dock #profile at the bottom
+  /* Portrait or narrow viewports (including 3:4 desktop windows & phones): dock #profile at the bottom
      and showcase the 3D envelope prominently in the upper-center with zero overlap. */
   if (w <= TABLET_W || h > w * 1.02) {
     const halfTan = Math.tan((camera.fov * Math.PI) / 360);
     const aspect = Math.max(w / Math.max(h, 1), 0.42);
-    const fitDist = (LETTER_HALF_W * 2.45) / (2 * halfTan * aspect);
-    const dist = clamp(Math.max(LETTER_DIST_CLOSE_TAB, fitDist), 0.62, 0.96);
-    return screenToWorld(w * 0.5, h * 0.34, dist, out);
+    const widthFactor = QUALITY.mobile ? 2.08 : 2.45;
+    const fitDist = (LETTER_HALF_W * widthFactor) / (2 * halfTan * aspect);
+    const dist = QUALITY.mobile
+      ? clamp(fitDist, 0.46, 0.68)
+      : clamp(Math.max(LETTER_DIST_CLOSE_TAB, fitDist), 0.62, 0.96);
+    const anchorY = QUALITY.mobile ? 0.36 : 0.34;
+    return screenToWorld(w * 0.5, h * anchorY, dist, out, QUALITY.mobile ? (anchorCam || camera) : camera);
   }
   const viewH = 2 * Math.tan((camera.fov * Math.PI) / 360) * LETTER_DIST_CLOSE;
   /* half the letter's width, in pixels */
@@ -3213,6 +3217,17 @@ function buildSlideDots() {
  * The slides take most of the picture, but the corner is left for the
  * product — which is still a real object in the street, still turning.
  */
+function positionSlideDots() {
+  const meta = $('#sl-meta');
+  const dots = $('#sl-dots');
+  if (!meta || !dots) return;
+  const wide = window.innerWidth >= 900;
+  const metaRect = meta.getBoundingClientRect();
+  const baseBottom = metaRect.height > 0 ? metaRect.bottom : (parseFloat(meta.style.top) || (window.innerHeight - 120)) + (wide ? 32 : 52);
+  dots.style.top = `${Math.round(Math.min(baseBottom + (wide ? 10 : 12), window.innerHeight - 74))}px`;
+  dots.style.bottom = 'auto';
+}
+
 function layoutSlides() {
   const el = $('#slides');
   if (!el) return;
@@ -3262,14 +3277,13 @@ function layoutSlides() {
     meta.style.bottom = 'auto';
     meta.style.padding = '0';
   }
-  /* the dots sit cleanly below the title line, clear of the bottom music waveform */
+  /* the dots sit cleanly below the title line, measured from actual meta height so they never overlap */
   if (dots) {
     dots.style.left = '50%';
     dots.style.right = 'auto';
     dots.style.transform = 'translateX(-50%)';
     dots.style.width = colW;
-    dots.style.top = `${Math.round(Math.min(metaTop + (wide ? 38 : 44), window.innerHeight - 86))}px`;
-    dots.style.bottom = 'auto';
+    positionSlideDots();
   }
   /* the arrows stand centered vertically on the slide, just outside its left/right edges */
   const prev = $('#sl-prev');
@@ -3319,6 +3333,7 @@ function showSlide(i) {
       <span class="sl-title">${page.work.title}</span>
       <span class="sl-en">${page.work.sub}</span>
       <span class="sl-info">${info.join(' · ')}</span>`;
+    positionSlideDots();
   }
 
   const dots = $('#sl-dots');
@@ -4110,11 +4125,30 @@ function frame() {
   parallax.x += (parallax.tx - parallax.x) * Math.min(1, dt * (QUALITY.mobile ? 4.2 : 3.2));
   parallax.y += (parallax.ty - parallax.y) * Math.min(1, dt * (QUALITY.mobile ? 4.2 : 3.2));
   const wantAmp = QUALITY.mobile
-    ? ((S.mode === 'machine' || S.mode === 'picking') ? 0.14 : S.mode === 'home' ? 0.06 : 0)
+    ? ((S.mode === 'machine' || S.mode === 'picking') ? 0.16
+      : S.mode === 'mailbox' ? (S.envState === 'out' ? 0.08 : 0.18)
+      : S.mode === 'profile' ? 0.08
+      : S.mode === 'home' ? 0.06
+      : 0)
     : (S.mode === 'home' ? 0.05 : (S.mode === 'machine' || S.mode === 'picking' || S.mode === 'mailbox') ? 0.03 : 0);
   S.parallaxAmp = THREE.MathUtils.damp(S.parallaxAmp ?? wantAmp, wantAmp, 5, dt);
   const amp = S.parallaxAmp;
   const ampY = QUALITY.mobile ? Math.min(amp, 0.06) : amp * 0.6;
+  // On mobile, tilting the phone in machine/mailbox views reveals the adjacent landmark and triggers its switch prompt.
+  if (QUALITY.mobile) {
+    if (S.mode === 'machine' || S.mode === 'picking') {
+      if (parallax.x > 0.36) S.hoverMail = true;
+      else if (parallax.x < 0.20) S.hoverMail = false;
+      S.hoverMachine = false;
+    } else if (S.mode === 'mailbox' && S.envState !== 'out' && S.envState !== 'center') {
+      if (parallax.x < -0.34) S.hoverMachine = true;
+      else if (parallax.x > -0.18) S.hoverMachine = false;
+      S.hoverMail = false;
+    } else {
+      S.hoverMail = false;
+      S.hoverMachine = false;
+    }
+  }
   camPosition(cam, camera.position);
   camera.lookAt(cam.tgt);
   /* the pose before the parallax is what the chalk notes are measured against:
@@ -4213,9 +4247,11 @@ function frame() {
       /* the wheel's grip on the letter, once it is out of the postbox */
       S.envelope.scale.setScalar(S.envScale);
     }
+    const gyroEnvYaw = QUALITY.mobile && (S.mode === 'profile' || S.envState === 'out') ? parallax.x * 0.16 : 0;
+    const gyroEnvPitch = QUALITY.mobile && (S.mode === 'profile' || S.envState === 'out') ? parallax.y * 0.08 : 0;
     S.envelope.rotation.set(
-      S.envRot.x + S.envPitch,
-      clamp(S.envRot.y + S.envYaw, -0.9, 0.9),
+      S.envRot.x + S.envPitch + gyroEnvPitch,
+      clamp(S.envRot.y + S.envYaw + gyroEnvYaw, -0.9, 0.9),
       S.envRot.z,
     );
   }
