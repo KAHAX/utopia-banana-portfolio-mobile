@@ -854,7 +854,7 @@ async function boot() {
   composer.addPass(letterPass);
   /* and the chalk notes, for the same reason: an instruction that is blurred
      with the shopfront behind it cannot be read */
-  notePass = new OverlayPass(prompts.scene, camera, null);
+  notePass = new OverlayPass(prompts.scene, QUALITY.mobile ? anchorCam : camera, null);
   composer.addPass(notePass);
   // Blender's Glare node is a bloom with a threshold of 1.0 and a strength of
   // 0.25; three's UnrealBloomPass is the same idea in the same units
@@ -4069,7 +4069,7 @@ function frame() {
   parallax.x += (parallax.tx - parallax.x) * Math.min(1, dt * (QUALITY.mobile ? 4.2 : 3.2));
   parallax.y += (parallax.ty - parallax.y) * Math.min(1, dt * (QUALITY.mobile ? 4.2 : 3.2));
   const wantAmp = QUALITY.mobile
-    ? ((S.mode === 'machine' || S.mode === 'picking') ? 0.28 : S.mode === 'home' ? 0.08 : 0.04)
+    ? ((S.mode === 'machine' || S.mode === 'picking') ? 0.14 : S.mode === 'home' ? 0.06 : 0.03)
     : (S.mode === 'home' ? 0.05 : 0.03);
   S.parallaxAmp = THREE.MathUtils.damp(S.parallaxAmp ?? wantAmp, wantAmp, 5, dt);
   const amp = S.parallaxAmp;
@@ -4244,7 +4244,7 @@ function frame() {
     if (notePass.enabled) {
       renderer.autoClear = false;
       renderer.clearDepth();
-      renderer.render(prompts.scene, camera);
+      renderer.render(prompts.scene, anchorCam || camera);
       renderer.autoClear = true;
     }
   } else {
