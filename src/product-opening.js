@@ -170,6 +170,10 @@ function getBookPageTexture(variant = 0) {
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.flipY = false; // glTF book-page UVs use top-left origin (V=0 at top)
+  // Mirror U horizontally so text reads left-to-right on the opened inner page spread.
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.repeat.set(-1, 1);
+  tex.offset.set(1, 0);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
   tex.needsUpdate = true;

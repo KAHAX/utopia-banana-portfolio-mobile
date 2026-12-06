@@ -3229,34 +3229,36 @@ function layoutSlides() {
   const dots = $('#sl-dots');
   if (dots) dots.style.pointerEvents = 'auto';
   const stage = $('#sl-stage');
+  const landscape = wide && window.innerWidth >= window.innerHeight;
   let rect = null;
   if (stage) {
     stage.style.left = '50%';
     stage.style.right = 'auto';
     stage.style.transform = 'translateX(-50%)';
-    const w = wide ? Math.min(window.innerWidth * 0.68, 1060) : window.innerWidth * 0.86;
+    const maxW = landscape ? Math.min(window.innerWidth * 0.78, 1380) : (wide ? Math.min(window.innerWidth * 0.84, 1080) : window.innerWidth * 0.88);
+    const topPad = landscape ? 84 : (wide ? 96 : Math.round(window.innerHeight * 0.14));
+    const bottomPad = landscape ? 152 : (wide ? 148 : Math.round(window.innerHeight * 0.24));
+    const bandH = Math.max(220, window.innerHeight - topPad - bottomPad);
+    let h = Math.min(bandH, (maxW * 9) / 16);
+    let w = Math.min(maxW, (h * 16) / 9);
+    h = (w * 9) / 16;
     stage.style.width = `${Math.round(w)}px`;
-    /* The pages are 16:9, so the panel is 16:9 as well: the picture fills it
-       completely and no black is left standing around the edges.  It is
-       centred in the band the panel used to take, so nothing else moves. */
-    const bandTop = window.innerHeight * (wide ? 0.09 : 0.14);
-    const bandH = window.innerHeight * (wide ? 0.65 : 0.56);
-    const h = Math.min(bandH, (w * 9) / 16);
     stage.style.height = `${Math.round(h)}px`;
-    stage.style.top = `${Math.round(bandTop + (bandH - h) / 2)}px`;
+    stage.style.top = `${Math.round(topPad + (bandH - h) * 0.48)}px`;
     stage.style.bottom = 'auto';
     rect = stage.getBoundingClientRect();
     S.slideRect = {left:rect.left,right:rect.right,top:rect.top,width:rect.width,height:rect.height};
     setDeckProgress(S.heroMix || 0);
   }
   const meta = $('#sl-meta');
-  const maxMetaTop = window.innerHeight - (wide ? 128 : 118);
-  const metaTop = rect ? Math.min(rect.bottom + 14, maxMetaTop) : maxMetaTop;
+  const maxMetaTop = window.innerHeight - (landscape ? 132 : 122);
+  const metaTop = rect ? Math.min(rect.bottom + 16, maxMetaTop) : maxMetaTop;
+  const colW = rect ? `${Math.round(rect.width)}px` : (wide ? 'min(78vw, 1380px)' : '88vw');
   if (meta) {
     meta.style.left = '50%';
     meta.style.right = 'auto';
     meta.style.transform = 'translateX(-50%)';
-    meta.style.width = wide ? 'min(68vw, 1060px)' : '88vw';
+    meta.style.width = colW;
     meta.style.top = `${Math.round(metaTop)}px`;
     meta.style.bottom = 'auto';
     meta.style.padding = '0';
@@ -3266,15 +3268,23 @@ function layoutSlides() {
     dots.style.left = '50%';
     dots.style.right = 'auto';
     dots.style.transform = 'translateX(-50%)';
-    dots.style.width = wide ? 'min(68vw, 1060px)' : '88vw';
+    dots.style.width = colW;
     dots.style.top = `${Math.round(Math.min(metaTop + (wide ? 38 : 44), window.innerHeight - 86))}px`;
     dots.style.bottom = 'auto';
   }
-  /* the arrows stand just outside the deck */
+  /* the arrows stand centered vertically on the slide, just outside its left/right edges */
   const prev = $('#sl-prev');
   const next = $('#sl-next');
-  if (prev) prev.style.left = Math.max(22, (rect ? rect.left : 26) - 24) + 'px';
-  if (next) next.style.left = Math.min(window.innerWidth - 22, (rect ? rect.right : window.innerWidth - 26) + 24) + 'px';
+  const arrowY = rect ? `${Math.round(rect.top + rect.height * 0.5)}px` : '50%';
+  const arrowGap = landscape ? 36 : 24;
+  if (prev) {
+    prev.style.top = arrowY;
+    prev.style.left = Math.max(26, (rect ? rect.left : 26) - arrowGap) + 'px';
+  }
+  if (next) {
+    next.style.top = arrowY;
+    next.style.left = Math.min(window.innerWidth - 26, (rect ? rect.right : window.innerWidth - 26) + arrowGap) + 'px';
+  }
 }
 
 /** show one page, and put the matching product in the corner */

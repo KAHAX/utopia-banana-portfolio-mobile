@@ -84,6 +84,7 @@ export function buildProducts(root, workAt) {
       col: slot.col,
       work,
       copies,
+      master: front,
       front,
       spacing,
       restZ: copies.map((c) => c.centre.z),
@@ -189,7 +190,8 @@ function makeWorkLabel(work, group) {
 export function createHero(work, code, slot) {
   const g = new THREE.Group();
   g.name = 'hero';
-  const src = slot?.front?.pivot;
+  // Always clone the authored master copy (copies[0]) so recycled back-row copies never lose book-cover/book-page/can-bend rigs.
+  const src = (slot?.master || slot?.front)?.pivot;
   if (!src) return g;
 
   const inner = src.clone(true);
